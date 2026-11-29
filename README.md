@@ -163,7 +163,7 @@ cd examples/01-react-agent && python main.py
 - 👁️ **Watch → Releases only**：每期 Radar 和每个版本都会通知你
 - 手册核心**永久免费开源（MIT）**
 
-> 📌 最新发布 **v1.5.0**（2026-10-25）· v1.6.0 已合入 main、待发布 · [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
+> 📌 最新发布 **v1.6.0**（2026-11-29）· [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
 
 ---
 
