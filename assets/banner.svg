@@ -62,7 +62,7 @@
   <!-- title -->
   <text x="700" y="180" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="72" font-weight="800" fill="#ffffff">AI Agent 实战手册</text>
   <text x="700" y="238" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="30" fill="url(#accent)" font-weight="700">Chinese AI Agent Handbook · 中英双语</text>
-  <text x="700" y="300" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="26" fill="#cbd5e1">从零基础到生产部署 · 10+ 框架 · 25+ 章 · 可运行示例</text>
+  <text x="700" y="300" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="26" fill="#cbd5e1">从零基础到生产部署 · 10+ 框架 · 31 章 · 可运行示例</text>
 
   <g transform="translate(700,340)">
     <rect x="0" y="0" width="150" height="44" rx="22" fill="#38bdf8"/>
