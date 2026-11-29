@@ -4,7 +4,7 @@
 >
 > This chapter walks through the SKILL.md specification field by field, explains why it can deliver such high reuse for such a low cost, then has you hand-build a skill you can actually ship, and finally gives you a safety-and-performance self-check list you must pass before publishing.
 >
-> 📌 **2026-11 update**: Anthropic launched the **Skills over MCP public beta**, so SKILL.md can now ship together with MCP servers — skills have gone from "files on disk" to "protocol-transferable resources". See [Chapter 11](11-mcp.md) and [Agent Radar #6](../radar/2026-W48.md).
+> 📌 **2026-11 update**: Anthropic launched the **Skills over MCP public beta**, so SKILL.md can now ship together with MCP servers — skills have gone from "files on disk" to "protocol-transferable resources". See [Chapter 11](../chapters/11-mcp.md) and [Agent Radar #6](../../radar/2026-W48.md).
 
 ---
 
@@ -574,8 +574,8 @@ Before publishing, tick each item:
 
 | Resource | Path | Description |
 |------|------|------|
-| Official skill package | [`skills/agent-handbook/SKILL.md`](../skills/agent-handbook/SKILL.md) | Packages the whole handbook as a skill; installable directly in Claude Code and other clients |
-| Skill validator | [`examples/10-agent-skill/`](../examples/10-agent-skill/README.md) | The executable version of the 26.10 self-check list; one command runs 20+ checks |
+| Official skill package | [`skills/agent-handbook/SKILL.md`](../../skills/agent-handbook/SKILL.md) | Packages the whole handbook as a skill; installable directly in Claude Code and other clients |
+| Skill validator | [`examples/10-agent-skill/`](../../examples/10-agent-skill/README.md) | The executable version of the 26.10 self-check list; one command runs 20+ checks |
 | Sample skill | `examples/10-agent-skill/sample-skill/` | A minimal spec-compliant, usable example to start from as a template |
 
 > 💡 **A closed loop**: this handbook's official Skill package is written exactly per this chapter's spec. **You can use it as a reference answer** — after reading this chapter, cross-check it line by line; it's more intuitive than reading any description.

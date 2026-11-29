@@ -279,7 +279,7 @@ What it does is absurdly simple: **rewrite prompts into "caveman speak" to compr
 
 Context Engineering became a standalone discipline in 2026 not because academia suddenly got interested — but because **the bill got too expensive**.
 
-There's another, more "serious" piece of evidence: [x1xhlol/system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) (144.1K ⭐) collects the **real system prompts** of products like Cursor, Devin, Claude Code, and CodeBuddy, with 34,000 forks. Reading through them one by one, you'll find that a large chunk of these battle-tested prompts is doing exactly what this chapter is about — **managing attention**: declaring tool format constraints, injection order, giving-up phrases, and forbidden behaviors. After reading them, looking back at this chapter's six tactics gives you the reassuring feeling that "great minds think alike." For a more systematic guide, see [Chapter 28](./28-trending-2026.md).
+There's another, more "serious" piece of evidence: [x1xhlol/system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) (144.1K ⭐) collects the **real system prompts** of products like Cursor, Devin, Claude Code, and CodeBuddy, with 34,000 forks. Reading through them one by one, you'll find that a large chunk of these battle-tested prompts is doing exactly what this chapter is about — **managing attention**: declaring tool format constraints, injection order, giving-up phrases, and forbidden behaviors. After reading them, looking back at this chapter's six tactics gives you the reassuring feeling that "great minds think alike." For a more systematic guide, see [Chapter 28](../chapters/28-trending-2026.md).
 
 ---
 
