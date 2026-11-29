@@ -9,6 +9,8 @@
 > Model Context Protocol (MCP) 是 AI Agent 工具连接的事实标准，相当于 AI 领域的 USB-C。它由 Anthropic 于 2024 年底开源，已被 OpenAI、Google 等主流厂商支持。
 >
 > 📌 **2026-07 重大更新**：MCP 核心协议转为**完全无状态**，移除了 `Mcp-Session-Id`，并已捐献给 **Linux Foundation**。Server 部署更简单，天然支持 Serverless 和水平扩展。
+>
+> 📌 **2026-11 更新**：Anthropic 上线 **Skills over MCP 公测**——MCP 服务器现在可以在工具之外，随服务器「发货」技能（SKILL.md）、跑后台任务、请求交互式授权。MCP 的边界从「Agent ↔ 工具/数据」扩展到「Agent ↔ 领域知识/操作手册」。详见 [第 26 章](26-agent-skills.md) 与 [Agent Radar 第 6 期](../radar/2026-W48.md)。
 
 ---
 

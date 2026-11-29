@@ -1,212 +1,155 @@
-# 🤖 AI Agent Practical Handbook
-
-> **The most comprehensive AI Agent development guide** — from zero to production
->
-> 10+ frameworks · 18+ chapters · 9 runnable examples · Beginner-friendly
-
-[![GitHub Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=blue)](https://github.com/Xwh630/ai-agent-handbook)
-[![GitHub Forks](https://img.shields.io/github/forks/Xwh630/ai-agent-handbook?style=flat-square&color=green)](https://github.com/Xwh630/ai-agent-handbook/fork)
-[![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=orange)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
-[![Contributors](https://img.shields.io/github/contributors/Xwh630/ai-agent-handbook?style=flat-square&color=purple)](https://github.com/Xwh630/ai-agent-handbook/graphs/contributors)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
-[![📖 Online Docs](https://img.shields.io/badge/%F0%9F%93%96-Online_Docs-1D9E75)](https://xwh630.github.io/ai-agent-handbook/)
-
-> **Frameworks covered**: [LangGraph](https://github.com/langchain-ai/langgraph) 40.3K⭐ · [CrewAI](https://github.com/crewAIInc/crewAI) 57.5K⭐ · [AutoGen](https://github.com/microsoft/autogen) 60.6K⭐ · [Dify](https://github.com/langgenius/dify) 153.3K⭐ · [LlamaIndex](https://github.com/run-llama/llama_index) 51.8K⭐ · [OpenAI Agents](https://github.com/openai/openai-agents-python) 28.9K⭐ · [Mastra](https://github.com/mastra-ai/mastra) 27.4K⭐ · [Ollama](https://github.com/ollama/ollama) 179.3K⭐
-
 <div align="center">
 
-### ⭐ If this handbook helps you, please hit the star — it helps more developers find it!
+# 🤖 AI Agent Handbook
 
-**Beginner-friendly** · **Zero-config Docker** · **10+ frameworks** · **Bilingual**
+**A 31-chapter, production-focused AI Agent guide + a CLI that scores any Agent project.**
+
+Not "how to use a framework" — but how to see which pillar your Agent project is missing before it breaks in production.
+
+[![GitHub Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
+[![GitHub Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=378ADD)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](LICENSE)
+[![📖 Online Docs](https://img.shields.io/badge/%F0%9F%93%96-Online_Docs-1D9E75)](https://xwh630.github.io/ai-agent-handbook/)
+
+> **Full edition: Simplified Chinese** · English edition is being translated ([progress](TRANSLATION_STATUS.md))
 
 </div>
 
 ---
 
+## ⚡ 30-second: give your Agent project a health check
+
+```bash
+uvx agent-handbook doctor .
+```
+
+Zero-install via `uvx`. `doctor` statically scans your code and scores it 0–10 against the five
+pillars that decide whether an Agent survives production: **task boundaries, context management,
+state persistence, failure recovery, and permission controls**.
+
+```text
+🩺 Harness health check · my-agent
+   Scanned 12 Python files
+
+Pillar          Score  Status      Evidence
+--------------------------------------------------------------------
+task boundary   ●●     ✅ solid    main.py:76
+context mgmt    ●●     ✅ solid    main.py:52
+state persist   ●○     ⚠️  weak    (missing checkpoint)
+failure recov   ●●     ✅ solid    run.py:74
+permission      ○○     ❌ missing  (no allowlist)
+--------------------------------------------------------------------
+Total 7/10 · Grade B · Fix the two weak pillars before going live
+```
+
+Most "Agent runs in demo but dies in production" failures are not the model — they're one of
+those five missing pillars. `doctor` turns the methodology into a checklist you can screenshot.
+
+| Command | What it does |
+|---------|--------------|
+| `handbook doctor .` | 0–10 five-pillar health check + fixes |
+| `handbook doctor . --md` | Markdown report you can paste into an issue / PR |
+| `handbook search "context rot"` | full-text search across all 31 chapters |
+| `handbook new my-agent` | scaffold an Agent that ships with all five pillars |
+| `handbook stars` / `list` / `open 25` | framework star table / chapter index / open a chapter |
+
+Zero dependencies, pure standard library, works offline (chapter data ships with the package).
+
+### Put it in CI: drop below a score, fail the PR
+
+```yaml
+- uses: Xwh630/ai-agent-handbook@main
+  with:
+    min-score: 6
+```
+
+It posts the `--md` report as a PR comment and a Job Summary, so reviewers can see exactly which
+pillar a change touched.
+
+> 💡 PyPI publishing in progress. Until then: `pip install "git+https://github.com/Xwh630/ai-agent-handbook.git"`.
+
+---
+
+## 📖 What this handbook covers
+
+31 chapters across frameworks **and** the production engineering that frameworks don't teach:
+
+- **Frameworks & platforms** — LangGraph, CrewAI, AutoGen/MAF, LlamaIndex, Dify, OpenAI Agents SDK,
+  Claude Agent SDK, Mastra (TypeScript), Ollama, plus a framework-selection decision tree (Ch. 18).
+- **Coding Agents** — Codex CLI, DeepSeek Harness, Continue, Aider, Trae IDE, and a reusable Agent
+  toolkit (Ch. 19).
+- **The production pillars (2026's dividing line)** — Harness Engineering (Ch. 25), Agent Skills /
+  SKILL.md (Ch. 26), Context Engineering (Ch. 27), Token cost optimization (Ch. 15), observability
+  (Ch. 16).
+- **What's hot right now** — 2026 trending projects (Ch. 28), Agent economy & monetization (Ch. 29),
+  Agent evals (Ch. 30), plus the weekly [Agent Radar](radar/README.md) news digest.
+
 ## 🌐 Language
 
 | Language | Link |
 |----------|------|
-| 🇨🇳 **简体中文 (Simplified Chinese)** | [README 中文版](../README.md) |
-| 🇺🇸 **English** | This page |
+| 🇨🇳 简体中文 (full 31 chapters) | [中文 README](../README.md) |
+| 🇺🇸 English (in progress) | This page · [translation status](TRANSLATION_STATUS.md) |
 
 ---
 
-## ✨ Why This Handbook?
+## 🎯 Framework overview (stars snapshotted 2026-11-27)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│  ✅ Comprehensive — 18+ chapters covering all major frameworks│
-│  ✅ Beginner-friendly — explain like you're five (ELI5)       │
-│  ✅ Hands-on — every chapter has runnable code                │
-│  ✅ Up-to-date — tracks 2025-2026 cutting-edge tech           │
-│  ✅ Bilingual — Chinese & English editions                    │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🚀 Quick Start (10 minutes)
-
-**Complete beginners? Start here → [00-quickstart.md](chapters/00-quickstart.md)**
-
-Build your first AI Agent in 10 minutes with just one Python file!
+| Framework | Stars | Language | Best for |
+|-----------|------:|----------|----------|
+| [LangGraph](https://github.com/langchain-ai/langgraph) | 45.5K | Python/TS | Complex workflows, production systems |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.3K | Python | Rapid prototyping, role-based teams |
+| [AutoGen / MAF](https://github.com/microsoft/autogen) | 62.0K | Python/.NET | Multi-agent research, iterative solving |
+| [Dify](https://github.com/langgenius/dify) | 162.0K | Python/TS | Low-code product validation |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.0K | Python | RAG, knowledge bases |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 30.9K | Python | Lightweight, OpenAI ecosystem |
+| [Mastra](https://github.com/mastra-ai/mastra) | 29.9K | TypeScript | TS-first agents |
+| [Ollama](https://github.com/ollama/ollama) | 188.3K | Go | Private, offline inference |
+| [MCP](https://github.com/modelcontextprotocol/specification) | 9.8K | Protocol | Standardized tool connectivity |
 
 ---
 
-## 📖 Table of Contents
-
-### Beginner Track
-
-| Chapter | Title | Level | Description |
-|---------|-------|-------|-------------|
-| Ch. 0 | Quickstart: Your First Agent | ⭐ | 10-minute hands-on introduction |
-| Ch. 1 | AI Agent Fundamentals | ⭐ | What is an Agent? Core components |
-| Ch. 2 | Build a ReAct Agent from Scratch | ⭐⭐ | Implement a minimal agent yourself |
-| Ch. 7 | Dify: Low-code Platform | ⭐ | Drag-and-drop AI apps, no code needed |
-| Ch. 12 | Ollama: Local LLM Deployment | ⭐ | Free, private, offline models |
-| Ch. 18 | Framework Selection Guide | ⭐⭐ | Which framework fits your needs? |
-
-### Intermediate Track
-
-| Chapter | Title | Level | Description |
-|---------|-------|-------|-------------|
-| Ch. 3 | LangGraph: Graph Orchestration | ⭐⭐⭐ | Complex workflows & state machines |
-| Ch. 4 | CrewAI: Multi-Agent Collaboration | ⭐⭐⭐ | Role-based agent teams |
-| Ch. 5 | AutoGen / MAF | ⭐⭐⭐ | Conversation-driven multi-agent |
-| Ch. 6 | LlamaIndex RAG | ⭐⭐⭐ | Document retrieval & vector DBs |
-| Ch. 8 | OpenAI Agents SDK | ⭐⭐ | Lightweight official framework |
-| Ch. 9 | Claude Agent SDK | ⭐⭐ | Anthropic's official toolkit |
-| Ch. 10 | Mastra (TypeScript) | ⭐⭐⭐ | TypeScript-first agent framework |
-| Ch. 11 | MCP Protocol Guide | ⭐⭐⭐ | Standardized tool connection protocol |
-| Ch. 15 | Token Cost Optimization | ⭐⭐ | Production cost control |
-
-### Advanced Track
-
-| Chapter | Title | Level | Description |
-|---------|-------|-------|-------------|
-| Ch. 13 | Multi-Agent Collaboration Patterns | ⭐⭐⭐⭐ | 6 patterns + decision tree |
-| Ch. 14 | Memory & State Management | ⭐⭐⭐ | Mem0, vector memory, persistence |
-| Ch. 16 | Debugging & Observability | ⭐⭐⭐ | LangSmith, logging, tracing |
-| Ch. 17 | Full-stack Project: Research Report System | ⭐⭐⭐⭐ | Integrate everything you've learned |
-
-### Appendix
-
-| Appendix | Content |
-|----------|---------|
-| A | Framework Comparison Matrix |
-| B | Error Troubleshooting Handbook |
-| C | Learning Resources & Community |
-| 📖 | [Glossary: 80+ Terms Explained](chapters/99-glossary.md) |
-
----
-
-## 🎯 Framework Overview
-
-| Framework | Stars | Language | Best For |
-|-----------|-------|----------|----------|
-| **LangGraph** | 40.3K ⭐ | Python/TS | Complex workflows, production systems |
-| **CrewAI** | 57.5K ⭐ | Python | Rapid prototyping, team simulation |
-| **AutoGen (MAF)** | 60.6K ⭐ | Python/.NET | Multi-agent research, iterative solving |
-| **Dify** | 153.3K ⭐ | Python/TS | Product validation, non-technical users |
-| **LlamaIndex** | 51.8K ⭐ | Python | Knowledge base Q&A, document retrieval |
-| **OpenAI Agents SDK** | 28.9K ⭐ | Python | Fast development, OpenAI ecosystem |
-| **Claude Agent SDK** | 8.0K ⭐ | Python | Claude Code integration |
-| **Mastra** | 27.4K ⭐ | TypeScript | Frontend/fullstack developers |
-| **Ollama** | 179.3K ⭐ | Go | Private, offline LLM inference |
-| **MCP** | Protocol | Multi | Standardized tool connectivity |
-
----
-
-## 📂 Project Structure
-
-```
-ai-agent-handbook/
-├── README.md               # Chinese README
-├── en/                     # English edition
-│   ├── README.md           # English README
-│   ├── chapters/           # English chapters
-│   ├── examples/           # English examples
-│   └── docs/               # English docs
-├── chapters/               # Chinese chapters (18+)
-├── examples/               # Runnable examples (9)
-├── docs/                   # Reference docs
-├── appendix/               # Troubleshooting & resources
-├── Dockerfile              # One-command dev environment
-├── docker-compose.yml      # Dev + Ollama services
-└── requirements.txt        # Python dependencies
-```
-
----
-
-## 🐳 One-Command Environment (Docker)
-
-No Python installation needed:
+## 🚀 Quick start
 
 ```bash
-# Option 1: Interactive dev environment
-docker compose up -d
-docker compose run dev bash
+git clone https://github.com/Xwh630/ai-agent-handbook.git
+cd ai-agent-handbook
+pip install -r requirements.txt
+cp .env.example .env          # add any one of DeepSeek / Zhipu / OpenAI key
 
-# Option 2: Just run a single example
-docker build -t agent-handbook .
-docker run -it --rm \
-  -e OPENAI_API_KEY=your_key \
-  -v $(pwd):/workspace agent-handbook \
-  python examples/01-react-agent/main.py
+cd examples/01-react-agent && python main.py
 ```
 
----
+No Python? `docker compose up -d && docker compose run dev bash`.
 
-## 🗺️ Recommended Learning Paths
+## 🗺️ Reading paths
 
-### Beginner Path (2-3 weeks)
-
-```
-Ch.0 Quickstart → Ch.1 Fundamentals → Ch.7 Dify → Ch.12 Ollama → Ch.18 Selection
-```
-
-### Intermediate Path (4-6 weeks)
-
-```
-Ch.0 → Ch.2 ReAct from scratch → Ch.3 LangGraph → Ch.4 CrewAI → Ch.11 MCP → Ch.17 Project
-```
-
-### Advanced Path (6-8 weeks)
-
-```
-Ch.3 → Ch.13 Patterns → Ch.14 Memory → Ch.16 Observability → Ch.17 Full-stack
-```
+- 🌱 **New to agents** → Ch. 0 → Ch. 1 → Ch. 2 → Ch. 7 (Dify)
+- 💻 **You can code** → Ch. 2 → pick a framework → Ch. 25
+- 🏗️ **Going to production** → Ch. 25 → Ch. 27 → Ch. 26 → Ch. 15
 
 ---
 
 ## 🤝 Contributing
 
-We welcome PRs! Both Chinese and English improvements are appreciated.
+We welcome PRs in both Chinese and English. The English translation has room to grow — if you can
+translate a chapter, see [TRANSLATION_STATUS.md](TRANSLATION_STATUS.md) and pick an untranslated one.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
----
+1. Fork the repo
+2. Create a branch (`git checkout -b feature/amazing`)
+3. Commit, push, and open a PR
 
 ## 📄 License
 
-MIT License — see [LICENSE](../LICENSE)
-
----
-
-> **In one sentence**: This handbook isn't just about "using" a framework — it's about understanding the essence of AI Agents, so you can excel with any framework.
+MIT — see [LICENSE](../LICENSE).
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by the AI Agent Community**
+**⭐ If this handbook saves you from one production incident, a star helps the next developer find it.**
 
-[Report Bug](https://github.com/Xwh630/ai-agent-handbook/issues) · [Request Feature](https://github.com/Xwh630/ai-agent-handbook/issues)
+[Report Bug](https://github.com/Xwh630/ai-agent-handbook/issues) · [Request Feature](https://github.com/Xwh630/ai-agent-handbook/discussions) · [Online Docs](https://xwh630.github.io/ai-agent-handbook/)
 
 </div>

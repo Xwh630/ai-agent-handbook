@@ -8,8 +8,8 @@
 不是教你"会用"某个框架，而是让你看清一个 Agent 项目缺哪根柱子。
 
 [![Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
-[![PyPI](https://img.shields.io/pypi/v/agent-handbook?style=flat-square&color=1D9E75)](https://pypi.org/project/agent-handbook/)
-[![Downloads](https://img.shields.io/pypi/dm/agent-handbook?style=flat-square&color=378ADD)](https://pypi.org/project/agent-handbook/)
+[![Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=378ADD)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](LICENSE)
 
 </div>
@@ -23,6 +23,8 @@ uvx agent-handbook doctor .
 ```
 
 `uvx` 零安装；也可以用 `pipx run agent-handbook doctor .` 或 `pip install agent-handbook`。
+
+> 💡 PyPI 上架中；当前可直接从源码安装：`pip install "git+https://github.com/Xwh630/ai-agent-handbook.git"`，装好后同样 `handbook doctor .`。
 
 <img src="assets/shots/doctor-shot.svg" alt="handbook doctor 终端输出：五支柱体检报告，总分 3/10，评级 D" width="880"/>
 
@@ -116,6 +118,7 @@ uvx agent-handbook doctor .
 
 | 期数 | 日期 | 亮点 |
 |------|------|------|
+| [第 6 期](radar/2026-W48.md) 🆕 | 2026-11-29 | Skills over MCP 公测、Personal Agent 升温、企业 AI 从信息走向行动（11 月回归特辑） |
 | [第 5 期](radar/2026-W44.md) 🆕 | 2026-10-30 | 评测成为主战场、Agent 间协议互认、Harness 从概念走向榜单 |
 | [第 4 期](radar/2026-W43.md) | 2026-10-23 | 终端 Agent 三国杀、上下文压缩工程化、开源评测集升温 |
 | [第 3 期](radar/2026-W42.md) | 2026-10-13 | 上下文变成产品：claude-mem、context-mode、OptMem 三条路线 |
@@ -160,7 +163,7 @@ cd examples/01-react-agent && python main.py
 - 👁️ **Watch → Releases only**：每期 Radar 和每个版本都会通知你
 - 手册核心**永久免费开源（MIT）**
 
-> 📌 当前版本 **v1.6.0**（2026-10-30）· [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
+> 📌 最新发布 **v1.5.0**（2026-10-25）· v1.6.0 已合入 main、待发布 · [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
 
 ---
 
