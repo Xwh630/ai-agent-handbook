@@ -11,7 +11,7 @@
 | 🌐 在线阅读 | 无需克隆，浏览器直接看，支持搜索/明暗切换 | https://xwh630.github.io/ai-agent-handbook/ |
 | 🐳 Docker 一键跑 | 含 Ollama 本地大模型，克隆即用 | 见 README「Docker 一键启动」 |
 | 💻 克隆到本地 | 跟随章节逐步动手 | `git clone https://github.com/Xwh630/ai-agent-handbook.git` |
-| 📚 按路线学 | 新手 → 入门 → 进阶 → 高级，18 章循序渐进 | 见 README「学习路线」 |
+| 📚 按路线学 | 新手 → 入门 → 进阶 → 高级，31 章循序渐进 | 见 README「学习路线」 |
 
 **推荐阅读顺序（零基础）**：`00 快速入门 → 01 基础 → 02 手写 ReAct → 07 工具调用 → 12 实战一 → 99 术语表`。
 
@@ -85,7 +85,7 @@ git push origin v1.1.0
 
 - [ ] **回复 GitHub 上的相关讨论**：在 AI Agent 相关 Issue/讨论中自然提及本项目
 - [ ] **Hacker News / V2EX 发布**：英文可在 HN Show HN，中文在 V2EX 的「分享创造」板块
-- [ ] **制作目录/合集页**：把 18 章做成知乎专栏/CSDN 合集，互相引流
+- [ ] **制作目录/合集页**：把 31 章做成知乎专栏/CSDN 合集，互相引流
 
 ### 🌱 长期维护
 

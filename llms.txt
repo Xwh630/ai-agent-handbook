@@ -75,6 +75,9 @@ SKILL.md → Agent ↔ 领域知识     （跨客户端可复用，见第 26 章
 ## 周刊与动态
 
 - [Agent Radar 周刊](radar/README.md)：每周追踪 Agent 圈最新项目、框架版本、论文与玩法
+- [第 6 期 · 2026-11-29](radar/2026-W48.md)：Skills over MCP 公测、Personal Agent 升温、企业 AI 从信息走向行动（11 月回归特辑）
+- [第 5 期 · 2026-10-27](radar/2026-W44.md)：商业化不是终点，评测才是入口：x402 / AP2 / Agent Identity 与三层评测金字塔
+- [第 4 期 · 2026-10-20](radar/2026-W43.md)：体检比写作更难：`handbook doctor` 把"敢不敢上线"变成一张可截图的分数
 - [第 3 期 · 2026-10-13](radar/2026-W42.md)：上下文变成产品 —— claude-mem 96K⭐ / context-mode / OptMem 三条路线
 - [第 2 期 · 2026-10-09](radar/2026-W41.md)：Skills 时代开启、MCP 无状态化、上下文工程崛起
 - [第 1 期 · 2026-10-02](radar/2026-W40.md)：Harness 元年、Skills 生态爆发、Computer Use 走向生产

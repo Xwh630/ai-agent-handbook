@@ -7,7 +7,7 @@
 Not "how to use a framework" — but how to see which pillar your Agent project is missing before it breaks in production.
 
 [![GitHub Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
-[![GitHub Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
+[![PyPI](https://img.shields.io/pypi/v/agent-handbook?style=flat-square&color=1D9E75)](https://pypi.org/project/agent-handbook/)
 [![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=378ADD)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](../LICENSE)
 [![📖 Online Docs](https://img.shields.io/badge/%F0%9F%93%96-Online_Docs-1D9E75)](https://xwh630.github.io/ai-agent-handbook/)
@@ -66,8 +66,6 @@ Zero dependencies, pure standard library, works offline (chapter data ships with
 
 It posts the `--md` report as a PR comment and a Job Summary, so reviewers can see exactly which
 pillar a change touched.
-
-> 💡 PyPI publishing in progress. Until then: `pip install "git+https://github.com/Xwh630/ai-agent-handbook.git"`.
 
 ---
 
