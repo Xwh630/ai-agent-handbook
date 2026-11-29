@@ -16,6 +16,8 @@ https://api.deepseek.com/*
 
 # ---------- 被 Cloudflare / 反爬拦截的站点（403/429） ----------
 https://platform.openai.com/docs/*
+https://www.gartner.com/*
+https://www.techrepublic.com/*
 
 # ---------- 已知重定向但内容有效的站点 ----------
 # （lychee 会跟随重定向，这里仅保留特殊情况）
