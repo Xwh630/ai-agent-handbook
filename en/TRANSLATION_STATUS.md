@@ -14,6 +14,8 @@
 | `chapters/01-fundamentals.md` | ✅ Done | Fundamentals |
 | `chapters/99-glossary.md` | ✅ Done | Glossary |
 | `chapters/25-harness-engineering.md` | ✅ Done | Harness Engineering (2026-10-16) |
+| `chapters/26-agent-skills.md` | ✅ Done | Agent Skills (2026-11-29) |
+| `chapters/27-context-engineering.md` | ✅ Done | Context Engineering (2026-11-29) |
 
 ---
 
