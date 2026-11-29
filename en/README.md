@@ -9,7 +9,7 @@ Not "how to use a framework" — but how to see which pillar your Agent project 
 [![GitHub Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
 [![GitHub Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=378ADD)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](../LICENSE)
 [![📖 Online Docs](https://img.shields.io/badge/%F0%9F%93%96-Online_Docs-1D9E75)](https://xwh630.github.io/ai-agent-handbook/)
 
 > **Full edition: Simplified Chinese** · English edition is being translated ([progress](TRANSLATION_STATUS.md))
@@ -83,7 +83,7 @@ pillar a change touched.
   SKILL.md (Ch. 26), Context Engineering (Ch. 27), Token cost optimization (Ch. 15), observability
   (Ch. 16).
 - **What's hot right now** — 2026 trending projects (Ch. 28), Agent economy & monetization (Ch. 29),
-  Agent evals (Ch. 30), plus the weekly [Agent Radar](radar/README.md) news digest.
+  Agent evals (Ch. 30), plus the weekly [Agent Radar](../radar/README.md) news digest.
 
 ## 🌐 Language
 
