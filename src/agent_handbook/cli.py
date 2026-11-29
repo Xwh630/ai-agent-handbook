@@ -11,6 +11,15 @@ from . import doctor as doctor_mod
 from . import scaffold
 from . import search as search_mod
 
+# Windows 默认控制台用 GBK 编码，打印 emoji（如 🩺）会直接 UnicodeEncodeError。
+# 启动时把 stdout/stderr 重配为 UTF-8，保证 `doctor` 在 PowerShell / cmd 下也能正常输出。
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
 BANNER = "📖 agent-handbook CLI v{}  ——  {}".format(__version__, __repo__)
 
 
