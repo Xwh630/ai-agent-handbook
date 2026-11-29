@@ -4,7 +4,7 @@
 >
 > This chapter walks through the SKILL.md specification field by field, explains why it can deliver such high reuse for such a low cost, then has you hand-build a skill you can actually ship, and finally gives you a safety-and-performance self-check list you must pass before publishing.
 >
-> 📌 **2026-11 update**: Anthropic launched the **Skills over MCP public beta**, so SKILL.md can now ship together with MCP servers — skills have gone from "files on disk" to "protocol-transferable resources". See [Chapter 11](../chapters/11-mcp.md) and [Agent Radar #6](../../radar/2026-W48.md).
+> 📌 **2026-11 update**: Anthropic launched the **Skills over MCP public beta**, so SKILL.md can now ship together with MCP servers — skills have gone from "files on disk" to "protocol-transferable resources". See [Chapter 11](../../chapters/11-mcp.md) and [Agent Radar #6](../../radar/2026-W48.md).
 
 ---
 
