@@ -1,19 +1,31 @@
-name: "Agent Harness Doctor"
-description: "给你的 Agent 项目做 Harness 五支柱体检（任务边界 / 上下文 / 状态 / 恢复 / 权限），分数低于阈值就让 CI 变红"
+name: "Agent Harness Doctor & Agent ROS"
+description: "给 Agent 项目做 Harness 五支柱体检，或按 Agent ROS 八维证据模型（E0–E4）做门禁；分数/等级不达标就让 CI 变红"
 author: "Xwh630"
 branding:
   icon: "activity"
   color: "purple"
 
 inputs:
+  mode:
+    description: "doctor（默认，五支柱 0–10 分）或 assess（八维证据等级 E0–E4）"
+    required: false
+    default: "doctor"
   path:
-    description: "要体检的项目路径（相对仓库根）"
+    description: "要评估的项目路径（相对仓库根）"
     required: false
     default: "."
   min-score:
-    description: "通过线（0–10）。低于它本 action 失败；设 0 则只报告不拦"
+    description: "doctor 通过线（0–10）。低于它本 action 失败；设 0 则只报告不拦"
     required: false
     default: "0"
+  min-level:
+    description: "assess 通过线（E0–E4）。设置后启用门禁；留空则只报告不拦"
+    required: false
+    default: ""
+  contract:
+    description: "assess 契约路径（相对项目根）；留空自动查找 handbook.contract.{json,yaml,yml}"
+    required: false
+    default: ""
   python-version:
     description: "Python 版本"
     required: false
@@ -25,11 +37,17 @@ inputs:
 
 outputs:
   score:
-    description: "总分（0–10）"
+    description: "doctor 总分（0–10）"
     value: ${{ steps.doctor.outputs.score }}
   grade:
-    description: "评级（A–F）"
+    description: "doctor 评级"
     value: ${{ steps.doctor.outputs.grade }}
+  level:
+    description: "assess 总体等级（E0–E4）"
+    value: ${{ steps.assess.outputs.level }}
+  passed:
+    description: "assess 门禁是否通过（'true'/'false'）"
+    value: ${{ steps.assess.outputs.passed }}
 
 runs:
   using: "composite"
@@ -46,6 +64,7 @@ runs:
 
     - name: Run doctor
       id: doctor
+      if: ${{ inputs.mode != 'assess' }}
       shell: bash
       run: |
         set -o pipefail
@@ -66,11 +85,60 @@ runs:
           exit 1
         fi
 
+    - name: Run Agent ROS assessment
+      id: assess
+      if: ${{ inputs.mode == 'assess' }}
+      shell: bash
+      env:
+        TARGET_PATH: ${{ inputs.path }}
+        MIN_LEVEL: ${{ inputs.min-level }}
+        CONTRACT_PATH: ${{ inputs.contract }}
+      run: |
+        set -euo pipefail
+        ARGS=("$TARGET_PATH")
+        if [ -n "$CONTRACT_PATH" ]; then
+          ARGS+=(--contract "$CONTRACT_PATH")
+        fi
+        if [ -n "$MIN_LEVEL" ]; then
+          ARGS+=(--min-level "$MIN_LEVEL")
+        fi
+
+        set +e
+        handbook assess "${ARGS[@]}" --md > /tmp/assess-report.md
+        set -e
+        cat /tmp/assess-report.md >> "$GITHUB_STEP_SUMMARY"
+
+        set +e
+        handbook assess "${ARGS[@]}" --json > /tmp/assess.json
+        STATUS=$?
+        set -e
+        if [ ! -s /tmp/assess.json ]; then
+          echo "::error::assess 没有生成 JSON 结果"
+          exit 2
+        fi
+        LEVEL="$(python -c 'import json;print(json.load(open("/tmp/assess.json")).get("level","E0"))')"
+        PASSED="$(python -c 'import json;d=json.load(open("/tmp/assess.json"));print("true" if (d.get("gate") or {}).get("passed", True) else "false")')"
+        echo "level=$LEVEL" >> "$GITHUB_OUTPUT"
+        echo "passed=$PASSED" >> "$GITHUB_OUTPUT"
+        echo "Agent ROS 总体等级 $LEVEL（门禁通过：$PASSED）"
+
+        if [ "$STATUS" -ne 0 ]; then
+          echo "::error::Agent ROS 门禁失败（level=$LEVEL，min-level=$MIN_LEVEL）"
+          exit "$STATUS"
+        fi
+
     - name: Comment on PR
       if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
+        MODE: ${{ inputs.mode }}
       run: |
-        gh pr comment "${{ github.event.pull_request.number }}" \
-          --body-file /tmp/doctor-report.md --edit-last --create-if-none || true
+        REPORT=/tmp/doctor-report.md
+        if [ "$MODE" = "assess" ]; then
+          REPORT=/tmp/assess-report.md
+        fi
+        if [ -f "$REPORT" ]; then
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file "$REPORT" --edit-last --create-if-none || true
+        fi

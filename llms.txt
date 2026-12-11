@@ -1,6 +1,6 @@
 # AI Agent 实战手册（Chinese AI Agent Handbook）
 
-> 面向中文开发者的 AI Agent 系统学习指南（中文为主）。从零基础到生产部署，涵盖 10+ 主流框架、31 章完整教程、11 个可运行示例、一个可安装的 Agent Skill 包。本文件供 AI 助手（Copilot / Cursor / Claude / Codex 等）索引本仓库内容使用。
+> 面向中文开发者的 AI Agent 系统学习指南（中文为主）。从零基础到生产部署，涵盖 10+ 主流框架、31 章完整教程、13 个可运行示例、一个可安装的 Agent Skill 包。v2 引入 Agent ROS 八维证据模型（E0–E4）与 `handbook assess` CI 门禁。本文件供 AI 助手（Copilot / Cursor / Claude / Codex 等）索引本仓库内容使用。
 
 - 仓库：https://github.com/Xwh630/ai-agent-handbook
 - 在线文档：https://xwh630.github.io/ai-agent-handbook/
@@ -48,6 +48,12 @@
 - [第 29 章：Agent 经济与商业化](chapters/29-agent-economy.md)：x402 微支付 / AP2 可问责支付 / Agent Identity 三大协议，开发者变现四级火箭
 - [第 30 章：Agent 评测体系](chapters/30-agent-evals.md)：评测驱动开发（EDD）、三层评测金字塔、LLM-as-Judge 校准、评测即商业壁垒
 
+## Agent ROS（证据驱动的可靠性模型）
+
+- [Agent ROS 评估模型](docs/agent-ros.md)：八维（结果契约/上下文/状态/恢复/权限/可观测/评测/成本）、E0–E4 证据阶梯、版本化 readiness contract、`handbook assess` 与 CI 门禁、安全边界
+- 核心命令：`handbook assess . --min-level E3 --exit-code`、`handbook report . -o report.md`
+- 注意：评估只读证据、不执行仓库命令；E3/E4 表示留下了可检查的测试与结果产物，不等于评估器独立复现
+
 ## 官方 Agent Skill 包
 
 - [skills/agent-handbook/SKILL.md](skills/agent-handbook/SKILL.md)：把整本手册打包成符合 Agent Skills 开放规范的能力包；装进客户端后，Agent 可直接查阅本手册对应章节
@@ -91,9 +97,13 @@ SKILL.md → Agent ↔ 领域知识     （跨客户端可复用，见第 26 章
 - [08-openai-agents-sdk](examples/08-openai-agents-sdk/)：OpenAI Agents SDK
 - [09-rag-knowledge](examples/09-rag-knowledge/)：RAG 知识库
 - [10-agent-skill](examples/10-agent-skill/)：零依赖的 SKILL.md 规范校验器（20+ 项检查，可接 CI）+ 符合规范的 sample-skill 样例
+- [11-mini-harness](examples/11-mini-harness/)：最小 Harness 循环
+- [12-agent-ros-reference](examples/12-agent-ros-reference/)：可运行的 E3 参考项目（八维证据、离线、确定性、29 个测试）
+- [13-weak-agent](examples/13-weak-agent/)：刻意薄弱的反例，用于验证 `--min-level E2` 门禁会失败
 
 ## 参考文档
 
+- [Agent ROS 评估模型](docs/agent-ros.md)
 - [框架对比总表](docs/framework-comparison.md)
 - [工具调用指南](docs/tool-calling-guide.md)
 - [最佳实践](docs/best-practices.md)

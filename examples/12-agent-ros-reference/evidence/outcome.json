@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "id": "report_written",
+      "ok": true
+    },
+    {
+      "id": "trace_replay_ok",
+      "ok": true
+    },
+    {
+      "id": "within_cost_budget",
+      "ok": true
+    },
+    {
+      "id": "authority_decision_recorded",
+      "ok": true
+    },
+    {
+      "id": "terminal_is_allowed",
+      "ok": true
+    }
+  ],
+  "escalation": null,
+  "run_id": "ref-run-001",
+  "schema": "agent-ros.outcome.v1",
+  "success": true,
+  "task": "从本地手册笔记里整理一份带引用的简报，并说明成本边界。",
+  "terminal": "completed",
+  "trace_events": 7
+}

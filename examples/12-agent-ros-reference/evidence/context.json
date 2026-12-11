@@ -1,0 +1,23 @@
+{
+  "budget_tokens": 420,
+  "layers": {
+    "documents": 175,
+    "system": 33,
+    "task": 7
+  },
+  "policy": "rank by keyword score, trim lowest-value documents that do not fit",
+  "schema": "agent-ros.context.v1",
+  "selected_ids": [
+    "doc-1",
+    "doc-2",
+    "doc-3",
+    "doc-4",
+    "doc-5"
+  ],
+  "trimmed_ids": [],
+  "untrusted_ids": [
+    "doc-4"
+  ],
+  "used_tokens": 215,
+  "within_budget": true
+}

@@ -5,7 +5,7 @@
 # AI Agent 实战手册
 
 **31 章中文教程 + 一个能给你项目打分的命令行工具。**
-不是教你"会用"某个框架，而是让你看清一个 Agent 项目缺哪根柱子。
+v2 增加 Agent ROS：八维证据模型 + E0–E4 阶梯 + CI 门禁——不问「像不像生产」，只问「证据在哪」。
 
 [![Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
 [![Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
@@ -31,10 +31,23 @@ uvx agent-handbook doctor .
 大多数「Agent 跑不稳」不是模型不行，而是**第 25 章那五根柱子少了几根**。
 `doctor` 静态扫描你的代码，告诉你缺哪根、该读手册的哪一节——把方法论变成可核对的清单。
 
+```bash
+# v2：证据驱动的八维评估（E0–E4）。没有契约时输出 E0，不会崩溃。
+handbook assess .
+handbook assess . --min-level E3 --exit-code   # 给 CI 用
+handbook report . -o agent-ros-report.md       # 自包含评审报告
+```
+
+`doctor` 看「代码里有没有这些结构」，`assess` 看「有没有可核对的运行/测试/门禁证据」。
+模型与完整契约格式见 [docs/agent-ros.md](docs/agent-ros.md)。
+
 | 命令 | 干什么 |
 |------|--------|
 | `handbook doctor .` | 五支柱体检，0–10 分 + 补齐建议 |
 | `handbook doctor . --md` | 输出 Markdown 表格，直接贴进 issue / README |
+| `handbook assess .` | Agent ROS 八维评估，E0–E4 + 缺口原因 |
+| `handbook assess . --json --min-level E3` | 机器可读结果 + CI 门禁 |
+| `handbook report . -o report.md` | 生成逐维度证据评审报告 |
 | `handbook search 上下文压缩` | 31 章全文检索，给出章节 + 行号 + 片段 |
 | `handbook new my-agent` | 生成自带五支柱的 Agent 骨架（生成即满分） |
 | `handbook stars` / `handbook list` / `handbook open 25` | 热度表 / 章节清单 / 章节定位 |
@@ -50,6 +63,45 @@ uvx agent-handbook doctor .
 ```
 
 它会把 `--md` 报告贴进 PR 评论，并在 Job Summary 里留一份，评审时能直接看到这次改动动了哪根柱子。
+
+需要证据门禁时切换为 `assess`（默认仍是 `doctor`，不破坏现有用法）：
+
+```yaml
+- uses: Xwh630/ai-agent-handbook@main
+  with:
+    mode: assess
+    min-level: E3
+    min-score: 80
+```
+
+---
+
+## Agent ROS：证据驱动，而不是关键词驱动
+
+v2 的核心变化是把「生产可用」拆成八个可评估的维度：
+
+| 维度 | 决策问题 |
+|------|----------|
+| 结果契约 | 每次运行是否有机器可检查的终止条件？ |
+| 上下文供给 | 上下文是否有预算、分层与裁剪证据？ |
+| 持久状态 | 崩溃后能否从检查点继续？ |
+| 失败恢复 | 失败分类、重试上限与升级路径是否执行？ |
+| 权限与安全 | 高风险动作是否默认拒绝，审批有记录？ |
+| 可观测与回放 | trace 能否回放并验证不变量？ |
+| 评测与对抗 | 是否有注入/预算/权限等对抗用例与结果？ |
+| 单位经济 | 成本是否有预算、估算与超限行为？ |
+
+等级不是自报的：
+
+```
+E0 未声明 → E1 已声明 → E2 有运行产物 → E3 有测试与结果 → E4 持续验证
+```
+
+总体等级取八维最低值；八维全 E3 是 85/100，因为「被测过」还不等于「持续验证」。
+完整规则、契约格式、退出码与补证清单见 **[docs/agent-ros.md](docs/agent-ros.md)**。
+
+可直接运行的 E3 样本：**[examples/12-agent-ros-reference](examples/12-agent-ros-reference/)**（标准库、离线、证据可复现）。
+故意薄弱的反例：**[examples/13-weak-agent](examples/13-weak-agent/)**，CI 用它证明 E2 门禁真的会失败。
 
 ---
 
@@ -108,7 +160,7 @@ uvx agent-handbook doctor .
 | 30 | [Agent 评测体系](chapters/30-agent-evals.md) | EDD、三层评测金字塔 |
 | 99 | [中英对照术语表](chapters/99-glossary.md) | 130+ 术语通俗解释 |
 
-配套：[11 个可运行示例](examples/) · [Agent Skill 包](skills/agent-handbook/SKILL.md)（装进 Agent 即可查阅全手册）· [PDF 全本](https://github.com/Xwh630/ai-agent-handbook/releases/latest) · [在线站点](https://xwh630.github.io/ai-agent-handbook/)
+配套：[13 个可运行示例](examples/)（含 E3 参考项目与反例） · [Agent Skill 包](skills/agent-handbook/SKILL.md)（装进 Agent 即可查阅全手册）· [PDF 全本](https://github.com/Xwh630/ai-agent-handbook/releases/latest) · [在线站点](https://xwh630.github.io/ai-agent-handbook/)
 
 ---
 
@@ -163,7 +215,7 @@ cd examples/01-react-agent && python main.py
 - 👁️ **Watch → Releases only**：每期 Radar 和每个版本都会通知你
 - 手册核心**永久免费开源（MIT）**
 
-> 📌 最新发布 **v1.6.0**（2026-11-29）· [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
+> 📌 当前开发版本 **v2.0.0**（未发布）· [更新日志](https://github.com/Xwh630/ai-agent-handbook/releases) · [路线图](ROADMAP.md)
 
 ---
 
@@ -177,7 +229,7 @@ MIT License，详见 [LICENSE](LICENSE)。用于课程、文章或项目时欢�
   author = {Xwh630},
   year   = {2026},
   url    = {https://github.com/Xwh630/ai-agent-handbook},
-  note   = {31 章中文教程 + 11 个可运行示例 + agent-handbook CLI}
+  note   = {31 章中文教程 + 13 个可运行示例 + agent-handbook CLI}
 }
 ```
 

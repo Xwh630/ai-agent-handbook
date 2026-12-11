@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "contiguous_sequence",
+    "required_fields",
+    "token_total",
+    "cost_total",
+    "terminal_matches"
+  ],
+  "errors": [],
+  "event_count": 7,
+  "ok": true,
+  "schema": "agent-ros.replay.v1",
+  "terminal": "completed"
+}

@@ -103,6 +103,7 @@ nav:
       - 第 23 章 · Aider 代码助手: chapters/23-aider-codestory.md
       - 第 24 章 · Trae IDE: chapters/24-trae-ide.md
   - 参考文档:
+      - Agent ROS 评估模型: docs/agent-ros.md
       - 框架对比: docs/framework-comparison.md
       - 工具调用指南: docs/tool-calling-guide.md
       - 最佳实践: docs/best-practices.md
