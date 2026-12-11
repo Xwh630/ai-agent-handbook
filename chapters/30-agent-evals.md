@@ -332,4 +332,3 @@ evidence:
 - Model Context Protocol, [Specification](https://modelcontextprotocol.io/specification/latest), verified 2026-12-11.
 
 > 最后校验：2026-12-11。工具与协议细节以一手资料为准。
-

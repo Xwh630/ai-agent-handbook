@@ -370,4 +370,3 @@ handbook assess examples/13-weak-agent --min-level E2 --exit-code
 - A2A Project, [Agent2Agent Protocol Specification](https://a2a-protocol.org/latest/specification/), v1.0 at verification time.
 
 > 最后校验：2026-12-11。可变事实以链接中的上游一手资料为准。
-
