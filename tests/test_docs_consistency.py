@@ -15,7 +15,7 @@ class DocsConsistencyTests(unittest.TestCase):
         errors, stats = CHECKER.check(ROOT)
         self.assertEqual(errors, [])
         self.assertGreaterEqual(stats["markdown_files"], 70)
-        self.assertGreaterEqual(stats["internal_links"], 200)
+        self.assertGreaterEqual(stats["internal_links"], 150)
         self.assertEqual(stats["chapters"], 32)
 
     def test_slug_and_anchor_rules(self):

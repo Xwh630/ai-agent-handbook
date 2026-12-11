@@ -1,34 +1,90 @@
-# 附录 A：框架对比总表
+# Framework selection matrix
 
-## 完整对比矩阵
+> Last reviewed: 2026-12-11. Stars and release status are intentionally omitted:
+> query each project's current repository and release notes before deciding.
 
-| 维度 | LangGraph | CrewAI | AutoGen | Dify | OpenAI SDK | Mastra |
-|------|-----------|--------|---------|------|------------|--------|
-| **GitHub Stars** | 33.9K | 44K | 54K | 130K | 26.9K | 15K |
-| **语言** | Python/TS | Python | Python/.NET | Python/TS | Python | TypeScript |
-| **学习曲线** | 中 | 低 | 中 | 低 | 低 | 中 |
-| **灵活性** | 极高 | 高 | 高 | 中 | 中 | 高 |
-| **生产成熟度** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ |
-| **多Agent支持** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **RAG支持** | 需集成 | 需集成 | 需集成 | 内置 | 需集成 | 需集成 |
-| **可视化** | 需集成 | 需集成 | 需集成 | ✅ | ❌ | ❌ |
-| **MCP支持** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **本地模型** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **License** | MIT | MIT | MIT | Apache 2.0 | MIT | Apache 2.0 |
+Frameworks are not a single category. The first decision is which layer you need:
 
----
+```text
+model runtime
+orchestration / state machine
+role-based multi-agent
+RAG / knowledge
+low-code product surface
+coding-agent runtime
+```
 
-## 适用场景速查
+## Implementation map
 
-| 你的需求 | 推荐框架 |
-|----------|----------|
-| 快速原型验证 | Dify |
-| 多角色团队协作 | CrewAI |
-| 复杂工作流编排 | LangGraph |
-| 对话式多Agent | AutoGen |
-| 轻量级快速开发 | OpenAI Agents SDK |
-| TypeScript 全栈 | Mastra |
-| 本地私有部署 | Ollama + 任意框架 |
-| 企业级合规要求 | MAF (Microsoft) |
+| Framework | Strongest fit | Language | State model | Visual builder | Main boundary |
+|---|---|---|---|---|---|
+| LangGraph | Explicit graph/state workflows with branches, checkpoints, human pauses | Python/JS | Graph state + checkpointers | No | You own most product and eval infrastructure |
+| CrewAI | Role/task decomposition for fast multi-agent prototypes | Python | Task/crew process | No | Role orchestration does not remove permission, budget, or eval work |
+| AutoGen / Microsoft Agent Framework | Conversation and research-oriented multi-agent patterns | Python/.NET | Conversation/runtime | No | Migration between ecosystem generations must be planned |
+| LlamaIndex | Document ingestion, retrieval, indexes, knowledge workflows | Python/TS | Workflow/index owned | No | Retrieval quality still depends on corpus, query design, and evals |
+| Dify | Business-facing low-code application assembly and operations | Python/TS | Platform-managed workflows | Yes | Fine-grained runtime control and custom debugging vary by deployment |
+| OpenAI Agents SDK | Lightweight tools, handoffs, tracing, and human approval in OpenAI ecosystem | Python | Run state / sessions | No | Strongest experience when tracing and model integration stay in that ecosystem |
+| Mastra | TypeScript-first agents, workflows, tools, and web application integration | TypeScript | Workflow/storage | No | Smaller ecosystem than Python alternatives |
+| Claude Agent SDK | Coding/computer-use style agents and Claude Code workflows | Python/TS | SDK-managed sessions | No | Best fit depends on Claude account, tools, and sandbox design |
+| Ollama | Local model serving and privacy-sensitive experimentation | Model runtime | N/A | No | Not an orchestration framework; production operations remain yours |
+| Langflow | Developer-oriented visual workflow canvas | Python | Platform-managed graph | Yes | Must verify export, versioning, state, and production observability |
 
-> 🆕 **2026-10 热门新势力**：hermes-agent（254.6K ⭐）/ firecrawl（192.4K ⭐）/ ponytail（165.6K ⭐）/ agency-agents（160.8K ⭐）/ Langflow（155.8K ⭐）——它们不属于"框架层"，评估与组合方式见 [第 28 章：2026 热门项目全景](../chapters/28-trending-2026.md)。
+## Decision sequence
+
+### 1. What is the task shape?
+
+| Task shape | Start with |
+|---|---|
+| Deterministic steps with one or two model calls | Plain functions or a small typed workflow |
+| Branching graph with pause/resume | LangGraph or Mastra workflow |
+| Many independent roles with clear handoffs | CrewAI, AutoGen, or explicit agent-as-tool |
+| Retrieval-heavy answer workflow | LlamaIndex or a direct ingestion/retrieval pipeline |
+| Business users need to assemble flows | Dify or Langflow |
+| Coding or terminal operation is the core | Codex CLI, Claude Agent SDK, DeepSeek Harness, or Aider |
+| Private/offline inference | Ollama or another controlled model runtime |
+
+### 2. What must remain under your control?
+
+- state schema and migration;
+- tool authorization and approval;
+- trace format and replay;
+- evaluation data and gates;
+- token/cost budget;
+- data residency and retention;
+- upgrade and exit path.
+
+If a framework hides one of these and the task is high risk, that is a decision, not a
+minor implementation detail.
+
+### 3. Can the candidate prove its boundary?
+
+For a serious trial, require:
+
+1. a minimal task that fails without the framework;
+2. one checkpoint/pause/resume scenario;
+3. one tool-denial or approval scenario;
+4. one trace export and replay check;
+5. one version upgrade or data-export test;
+6. current licence and security review;
+7. a documented exit plan.
+
+A framework that cannot survive this exercise is not production-ready for that
+task, regardless of popularity.
+
+## Common selection errors
+
+| Error | Better move |
+|---|---|
+| Choosing by GitHub stars | Define guarantees and run a task-level trial |
+| Treating SDK examples as production evidence | Add failure, authority, eval, and cost evidence |
+| Mixing platform lock-in with model choice | Separate these decisions |
+| Adding multi-agent before defining roles | Prove a single-agent boundary first |
+| Using a visual builder without export/replay | Verify trace, state, and version portability |
+| Measuring framework quality by feature count | Measure fit to a constrained task and exit cost |
+
+## Recommended companions
+
+- [Selection guide](../chapters/18-selection-guide.md)
+- [Agent ROS contract](agent-ros.md)
+- [Content architecture](content-architecture.md)
+- [Project radar](../chapters/28-trending-2026.md)

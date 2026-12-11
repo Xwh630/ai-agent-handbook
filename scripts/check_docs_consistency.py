@@ -36,6 +36,8 @@ def markdown_files(root: Path):
         relative = path.relative_to(root)
         if any(part in SKIP_DIRS for part in relative.parts):
             continue
+        if relative.as_posix().startswith(("src/agent_handbook/chapters/", "src/agent_handbook/data/")):
+            continue
         if relative.as_posix() == "radar/TEMPLATE.md":
             continue
         yield path

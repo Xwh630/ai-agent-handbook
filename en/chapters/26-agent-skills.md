@@ -575,7 +575,7 @@ Before publishing, tick each item:
 | Resource | Path | Description |
 |------|------|------|
 | Official skill package | [`skills/agent-handbook/SKILL.md`](../../skills/agent-handbook/SKILL.md) | Packages the whole handbook as a skill; installable directly in Claude Code and other clients |
-| Skill validator | [`examples/10-agent-skill/`](../../examples/10-agent-skill/README.md) | The executable version of the 26.10 self-check list; one command runs 20+ checks |
+| Skill validator | [`examples/10-agent-skill/`](https://github.com/Xwh630/ai-agent-handbook/tree/main/examples/10-agent-skill) | The executable version of the 26.10 self-check list; one command runs 20+ checks |
 | Sample skill | `examples/10-agent-skill/sample-skill/` | A minimal spec-compliant, usable example to start from as a template |
 
 > 💡 **A closed loop**: this handbook's official Skill package is written exactly per this chapter's spec. **You can use it as a reference answer** — after reading this chapter, cross-check it line by line; it's more intuitive than reading any description.

@@ -217,7 +217,7 @@ GitHub Action：
 - 替代沙箱、权限系统、人工审批或合规审计。
 
 这些边界不是缺陷，而是 v2.0 的产品定义。签名 attestation、revision 绑定和
-证据新鲜度在 [roadmap](ROADMAP.md) 中。
+证据新鲜度在 [roadmap](https://github.com/Xwh630/ai-agent-handbook/blob/main/ROADMAP.md) 中。
 
 ---
 
@@ -252,7 +252,7 @@ MIT License，详见 [LICENSE](LICENSE)。
 
 [在线文档](https://xwh630.github.io/ai-agent-handbook/) ·
 [更新日志](CHANGELOG.md) ·
-[路线图](ROADMAP.md) ·
+[路线图](https://github.com/Xwh630/ai-agent-handbook/blob/main/ROADMAP.md) ·
 [报告问题](https://github.com/Xwh630/ai-agent-handbook/issues)
 
 </div>

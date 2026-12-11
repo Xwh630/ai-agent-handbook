@@ -1,7 +1,6 @@
-* text=auto
+* text=auto eol=lf
 
 # Evidence bytes are part of the reproducibility contract. Force LF so a Windows
 # checkout does not make a freshly generated evidence bundle look drifted.
 examples/12-agent-ros-reference/evidence/** text eol=lf
 tests/**/*.json text eol=lf
-

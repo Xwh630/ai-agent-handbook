@@ -13,7 +13,7 @@
 | `chapters/00-quickstart.md` | ✅ Done | Beginner quickstart |
 | `chapters/01-fundamentals.md` | ✅ Done | Fundamentals |
 | `chapters/99-glossary.md` | ✅ Done | Glossary |
-| `chapters/25-harness-engineering.md` | ✅ Done | Harness Engineering (2026-10-16) |
+| `chapters/25-harness-engineering.md` | 🟡 Needs refresh | Chinese chapter was rewritten for Agent ROS on 2026-12-11 |
 | `chapters/26-agent-skills.md` | ✅ Done | Agent Skills (2026-11-29) |
 | `chapters/27-context-engineering.md` | ✅ Done | Context Engineering (2026-11-29) |
 
@@ -55,3 +55,4 @@
 - Keep Mermaid diagrams unchanged
 - Use plain, beginner-friendly English
 - Link to other English chapters with relative paths
+- Translate canonical Chinese pages only; do not translate pages scheduled for retirement

@@ -5,6 +5,7 @@
 - [ ] 🌐 英文翻译
 - [ ] 💻 示例代码
 - [ ] 🛠️ 基础设施（文档站点/CI/Docker）
+- [ ] 🧭 Agent ROS 契约、证据或门禁
 
 ## 变更摘要
 
@@ -16,7 +17,12 @@
 
 ## 检查清单
 
-- [ ] 文档改动已本地验证：`python scripts/build_docs.py && mkdocs build` 无新警告
+- [ ] 新结论有可运行命令、测试或一手来源，不写死无来源的 stars/价格/benchmark。
+- [ ] 文档改动已通过 `python scripts/check_docs_consistency.py`。
+- [ ] 文档站点已通过 `python scripts/build_docs.py && mkdocs build --strict`。
+- [ ] 代码改动已通过 `python -m unittest discover -s tests -v`。
+- [ ] 安全相关测试已执行；Linux 上 symlink/FIFO 测试未被跳过。
+- [ ] 强证据样例通过，弱证据样例在门禁下失败。
 - [ ] 示例代码可运行（如有改动）
 - [ ] 内部链接使用相对路径
 - [ ] 已阅读 [CONTRIBUTING.md](../CONTRIBUTING.md)

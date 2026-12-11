@@ -4,6 +4,8 @@ site_url: https://xwh630.github.io/ai-agent-handbook/
 repo_url: https://github.com/Xwh630/ai-agent-handbook
 docs_dir: site-content
 site_dir: site
+exclude_docs: |
+  radar/TEMPLATE.md
 
 theme:
   name: material
@@ -99,6 +101,7 @@ nav:
       - 第 22 章 · Continue: chapters/22-continue-editor.md
       - 第 23 章 · Aider: chapters/23-aider-codestory.md
       - 第 24 章 · Trae: chapters/24-trae-ide.md
+      - 第 28 章 · 项目雷达与评估: chapters/28-trending-2026.md
   - 📡 Agent Radar:
       - 栏目说明: radar/README.md
       - 第 6 期 · 2026-11-29: radar/2026-W48.md
