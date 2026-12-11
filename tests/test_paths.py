@@ -31,6 +31,16 @@ class PathSafetyTests(unittest.TestCase):
             normalize_relpath("")
         with self.assertRaises(PathSafetyError):
             normalize_relpath("a\x00b")
+        with self.assertRaises(PathSafetyError):
+            normalize_relpath("a/./b")
+        with self.assertRaises(PathSafetyError):
+            normalize_relpath("a//b")
+
+    def test_rejects_non_portable_segments(self):
+        for value in ("evidence/file.txt:secret", "evidence/trailing.", "evidence/trailing /file"):
+            with self.assertRaises(PathSafetyError, msg=value) as caught:
+                normalize_relpath(value)
+            self.assertEqual(caught.exception.code, "portable_path")
 
     def test_resolves_inside_root(self):
         with tempfile.TemporaryDirectory() as tmp:

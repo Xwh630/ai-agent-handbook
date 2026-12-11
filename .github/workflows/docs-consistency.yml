@@ -1,0 +1,29 @@
+name: Docs Consistency
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Check links, chapters, nav, and v2 terms
+        run: python scripts/check_docs_consistency.py
+
+      - name: Test the documentation checker
+        run: python -m unittest tests.test_docs_consistency -v

@@ -89,4 +89,3 @@ temporary redirects or historical copies when public links require them.
 
 The target is not the largest handbook. The target is the shortest path from a
 real engineering decision to trustworthy evidence.
-

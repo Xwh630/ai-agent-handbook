@@ -125,6 +125,18 @@ class EvidenceInspectionTests(unittest.TestCase):
             result = self.inspect("file", "big.txt")
         self.assertEqual(result.reason, "file_too_large")
 
+    def test_total_budget_stops_before_reading_next_file(self):
+        self.write("first.txt", "12345678")
+        self.write("second.txt", "abcdefgh")
+        specs = (
+            EvidenceSpec(kind="file", path="first.txt", assertions={}),
+            EvidenceSpec(kind="file", path="second.txt", assertions={}),
+        )
+        with mock.patch.object(evidence_mod, "MAX_TOTAL_EVIDENCE_BYTES", 10):
+            results = evidence_mod.inspect_all(specs, self.root)
+        self.assertEqual(results[0].status, "verified")
+        self.assertEqual(results[1].reason, "total_size_limit")
+
 
 if __name__ == "__main__":
     unittest.main()

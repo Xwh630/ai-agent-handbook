@@ -145,6 +145,14 @@ class LevelLadderTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertNotIn(str(self.root), first)
 
+    def test_next_action_points_to_the_weakest_dimension(self):
+        assessment = self.assess({"context": _util.dimension("context claim")})
+        payload = to_dict(assessment)
+        self.assertEqual(payload["next_action"]["priority"], 1)
+        self.assertEqual(payload["next_action"]["dimension"], "outcome")
+        self.assertEqual(payload["next_action"]["reason_code"], "claim_missing")
+        self.assertTrue(payload["next_action"]["command"])
+
 
 class GateTests(unittest.TestCase):
     def setUp(self):

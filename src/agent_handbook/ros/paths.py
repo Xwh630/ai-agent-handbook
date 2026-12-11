@@ -39,14 +39,23 @@ def normalize_relpath(value: str, field: str = "path") -> str:
     text = value.strip().replace("\\", "/")
     if _DRIVE_RE.match(text) or text.startswith("//"):
         raise PathSafetyError("absolute_path", "{} must be relative: {!r}".format(field, value))
+    raw_parts = text.split("/")
+    if any(part in _EMPTY_SEGMENTS for part in raw_parts):
+        raise PathSafetyError("empty_path", "{} has an empty or dot segment: {!r}".format(field, value))
+    if any(part == ".." for part in raw_parts):
+        raise PathSafetyError("parent_traversal", "{} must not contain '..': {!r}".format(field, value))
+    # Colons are valid POSIX filename characters but become drive/ADS syntax on
+    # Windows. Contracts must be portable across assessment hosts.
+    if any(":" in part for part in raw_parts):
+        raise PathSafetyError("portable_path", "{} contains a colon: {!r}".format(field, value))
+    if any(part.endswith((" ", ".")) for part in raw_parts):
+        raise PathSafetyError("portable_path", "{} has a non-portable path segment: {!r}".format(field, value))
     pure = PurePosixPath(text)
     if pure.is_absolute():
         raise PathSafetyError("absolute_path", "{} must be relative: {!r}".format(field, value))
     parts = pure.parts
-    if not parts or any(part in _EMPTY_SEGMENTS for part in parts):
+    if not parts:
         raise PathSafetyError("empty_path", "{} has an empty segment: {!r}".format(field, value))
-    if any(part == ".." for part in parts):
-        raise PathSafetyError("parent_traversal", "{} must not contain '..': {!r}".format(field, value))
     return "/".join(parts)
 
 

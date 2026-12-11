@@ -27,6 +27,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+PROJECT_DIR = Path(__file__).resolve().parent
+
 SCHEMA_PREFIX = "agent-ros"
 TRACE_SCHEMA = SCHEMA_PREFIX + ".trace.v1"
 CHECKPOINT_SCHEMA = SCHEMA_PREFIX + ".checkpoint.v1"
@@ -828,8 +830,9 @@ def write_evidence(out_dir: Path, scenario: Optional[Scenario] = None) -> Dict[s
     scenario = scenario or Scenario("reference_run", transient_failures={"fetch_docs": 1})
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    runtime_checkpoint = Path("output") / "checkpoints" / "state.json"
-    result = run_agent(scenario, checkpoint_path=runtime_checkpoint)
+    with tempfile.TemporaryDirectory(prefix="agent-ros-runtime-") as runtime_dir:
+        runtime_checkpoint = Path(runtime_dir) / "state.json"
+        result = run_agent(scenario, checkpoint_path=runtime_checkpoint)
     trace = build_trace(result.state)
     replay = replay_trace(trace, result.status)
     outcome = build_outcome(result.state, replay, trace, scenario)
@@ -905,7 +908,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub = parser.add_subparsers(dest="command")
 
     run_parser = sub.add_parser("run", help="run once and write evidence artifacts")
-    run_parser.add_argument("--out", default="evidence", help="evidence directory (default: evidence)")
+    run_parser.add_argument(
+        "--out",
+        default=None,
+        help="evidence directory (default: <reference-project>/evidence)",
+    )
     run_parser.add_argument("--budget-tokens", type=int, default=DEFAULT_BUDGET_TOKENS)
     run_parser.add_argument("--budget-usd-micros", type=int, default=DEFAULT_BUDGET_MICROS)
     run_parser.add_argument("--approval-token", default=None)
@@ -916,7 +923,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     eval_parser.add_argument("--out", default=None, help="optional JSON output path")
 
     verify_parser = sub.add_parser("verify", help="verify evidence artifacts")
-    verify_parser.add_argument("--evidence", default="evidence")
+    verify_parser.add_argument(
+        "--evidence",
+        default=None,
+        help="evidence directory (default: <reference-project>/evidence)",
+    )
 
     args = parser.parse_args(argv)
     if not args.command:
@@ -932,7 +943,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             permanent_failure=args.inject_permanent,
             approval_token=args.approval_token,
         )
-        summary = write_evidence(Path(args.out), scenario)
+        out_dir = Path(args.out).resolve() if args.out else PROJECT_DIR / "evidence"
+        summary = write_evidence(out_dir, scenario)
         print(
             "evidence written: terminal={} success={} level_eval={} cost_ok={}".format(
                 summary["outcome"]["terminal"],
@@ -951,7 +963,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             sys.stdout.write(text)
         return 0 if payload["failed"] == 0 else 1
     if args.command == "verify":
-        ok, errors = verify_evidence(Path(args.evidence))
+        evidence_dir = (
+            Path(args.evidence).resolve() if args.evidence else PROJECT_DIR / "evidence"
+        )
+        ok, errors = verify_evidence(evidence_dir)
         if ok:
             print("evidence verified")
             return 0

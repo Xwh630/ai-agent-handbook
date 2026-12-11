@@ -15,7 +15,7 @@ inputs:
     required: false
     default: "."
   min-score:
-    description: "doctor 通过线（0–10）。低于它本 action 失败；设 0 则只报告不拦"
+    description: "doctor 通过线 0–10；assess 模式为 0–100。设 0 表示不启用该阈值"
     required: false
     default: "0"
   min-level:
@@ -40,7 +40,7 @@ outputs:
     description: "doctor 总分（0–10）"
     value: ${{ steps.doctor.outputs.score }}
   grade:
-    description: "doctor 评级"
+    description: "doctor 评级（A–D）"
     value: ${{ steps.doctor.outputs.grade }}
   level:
     description: "assess 总体等级（E0–E4）"
@@ -92,6 +92,7 @@ runs:
       env:
         TARGET_PATH: ${{ inputs.path }}
         MIN_LEVEL: ${{ inputs.min-level }}
+        MIN_SCORE: ${{ inputs.min-score }}
         CONTRACT_PATH: ${{ inputs.contract }}
       run: |
         set -euo pipefail
@@ -101,6 +102,9 @@ runs:
         fi
         if [ -n "$MIN_LEVEL" ]; then
           ARGS+=(--min-level "$MIN_LEVEL")
+        fi
+        if [ "$MIN_SCORE" != "0" ]; then
+          ARGS+=(--min-score "$MIN_SCORE")
         fi
 
         set +e

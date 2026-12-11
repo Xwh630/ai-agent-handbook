@@ -97,6 +97,7 @@ def cmd_doctor(args):
             "files": report["files"],
             "pillars": {r["pillar"]: r["score"] for r in report["results"]},
             "weakest": report["weakest"]["pillar"],
+            "findings": report.get("findings", []),
         }, ensure_ascii=False, indent=2))
         return exit_code_for(report, args)
     print(doctor_mod.render(report))
@@ -242,7 +243,8 @@ def cmd_new(args):
     print(f"   cd {root}")
     print("   cp .env.example .env    # 填上模型地址与 Key")
     print('   python main.py "你的任务"')
-    print("   handbook doctor .       # 体检一下骨架本身")
+    print("   handbook assess .       # 当前为 E1：声明已写，证据待补")
+    print("   handbook doctor .       # 旧版五支柱启发式扫描")
     return 0
 
 

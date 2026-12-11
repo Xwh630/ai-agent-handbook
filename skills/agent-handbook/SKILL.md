@@ -124,4 +124,3 @@ Use these after the reliability requirements are clear:
 - If the handbook has no canonical answer, say so and suggest a focused issue.
 - Do not force a handbook citation for unrelated topics.
 - Never claim that static file inspection proves runtime safety.
-

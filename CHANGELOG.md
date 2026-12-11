@@ -53,4 +53,3 @@ into an evidence-driven operating manual for production agents.
 
 See [the v2 release evidence](docs/release-checklist-v2.md) before publishing a
 release artifact.
-

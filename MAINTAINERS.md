@@ -78,4 +78,3 @@ Material architecture decisions belong in a short ADR under `docs/decisions/`.
 Each ADR records context, decision, alternatives, consequences, and the evidence
 that would justify revisiting it. Do not keep multiple long-lived roadmaps that
 contradict each other.
-

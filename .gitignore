@@ -55,6 +55,9 @@ Thumbs.db
 # Harness 示例运行产物
 .checkpoints/
 examples/*/output/
+/evidence/
+/evidence-test/
+/output/
 
 # Jupyter
 .ipynb_checkpoints

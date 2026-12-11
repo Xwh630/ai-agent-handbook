@@ -122,4 +122,3 @@ Reviewers should ask:
 
 “More content” is not an acceptance criterion. A smaller, more trustworthy
 handbook is a successful contribution.
-

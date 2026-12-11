@@ -283,6 +283,32 @@ def summary_counts(assessment: Assessment) -> Dict[str, int]:
     return counts
 
 
+def next_action(assessment: Assessment) -> Dict[str, Any]:
+    """Return one deterministic, risk-first action for human and CI consumers."""
+    weakest = sorted(
+        assessment.dimensions,
+        key=lambda item: (
+            level_index(item.level),
+            item.points,
+            {dimension.key: index for index, dimension in enumerate(DIMENSIONS)}[item.key],
+        ),
+    )[0]
+    if weakest.level == "E4":
+        return {
+            "priority": 0,
+            "dimension": weakest.key,
+            "reason_code": "maintain",
+            "command": "handbook assess . --json",
+        }
+    reason_code = weakest.reasons[0].code if weakest.reasons else "evidence_gap"
+    return {
+        "priority": 1,
+        "dimension": weakest.key,
+        "reason_code": reason_code,
+        "command": "handbook report . -o agent-ros-report.md",
+    }
+
+
 def to_dict(assessment: Assessment, gate: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """稳定的机器可读结构：无时间戳、相对路径、固定顺序。"""
     contract = assessment.contract
@@ -300,6 +326,7 @@ def to_dict(assessment: Assessment, gate: Optional[Dict[str, Any]] = None) -> Di
         },
         "dimensions": [],
         "summary": summary_counts(assessment),
+        "next_action": next_action(assessment),
         "warnings": list(assessment.warnings),
         "disclaimer": DISCLAIMER,
     }

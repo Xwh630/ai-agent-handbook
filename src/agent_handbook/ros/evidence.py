@@ -19,6 +19,7 @@ from .contract import EvidenceSpec
 from .paths import PathSafetyError, resolve_within
 
 MAX_EVIDENCE_BYTES = 1024 * 1024
+MAX_TOTAL_EVIDENCE_BYTES = 8 * 1024 * 1024
 MAX_DETAIL_CHARS = 240
 
 STATUS_VERIFIED = "verified"
@@ -144,7 +145,12 @@ def _check_assertions(
     return True, "ok", "", checks
 
 
-def inspect_evidence(spec: EvidenceSpec, root: Path, index: int = 0) -> EvidenceResult:
+def inspect_evidence(
+    spec: EvidenceSpec,
+    root: Path,
+    index: int = 0,
+    byte_budget: Optional[int] = None,
+) -> EvidenceResult:
     """校验单条证据，永不抛异常（路径/IO 错误都转成失败状态）。"""
     if spec.kind == "command":
         return EvidenceResult(
@@ -227,6 +233,16 @@ def inspect_evidence(spec: EvidenceSpec, root: Path, index: int = 0) -> Evidence
             detail="file is {} bytes, limit is {}".format(size, MAX_EVIDENCE_BYTES),
             size_bytes=size,
         )
+    if byte_budget is not None and size > byte_budget:
+        return EvidenceResult(
+            index=index,
+            kind=spec.kind,
+            path=spec.path,
+            status=STATUS_FAILED,
+            reason="total_size_limit",
+            detail="total evidence budget would be exceeded",
+            size_bytes=size,
+        )
     try:
         raw = candidate.read_bytes()
     except OSError as exc:
@@ -288,4 +304,11 @@ def inspect_evidence(spec: EvidenceSpec, root: Path, index: int = 0) -> Evidence
 
 
 def inspect_all(specs: Tuple[EvidenceSpec, ...], root: Path) -> Tuple[EvidenceResult, ...]:
-    return tuple(inspect_evidence(spec, root, index=index) for index, spec in enumerate(specs))
+    results: List[EvidenceResult] = []
+    remaining = MAX_TOTAL_EVIDENCE_BYTES
+    for index, spec in enumerate(specs):
+        result = inspect_evidence(spec, root, index=index, byte_budget=remaining)
+        results.append(result)
+        if result.size_bytes:
+            remaining = max(0, remaining - result.size_bytes)
+    return tuple(results)

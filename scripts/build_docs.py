@@ -30,6 +30,8 @@ STAGE = ROOT / "site-content"
 COPIES = [
     ("README.md", "README.md"),
     ("CONTRIBUTING.md", "CONTRIBUTING.md"),
+    ("CHANGELOG.md", "CHANGELOG.md"),
+    ("MAINTAINERS.md", "MAINTAINERS.md"),
     ("chapters", "chapters"),
     ("docs", "docs"),
     ("appendix", "appendix"),

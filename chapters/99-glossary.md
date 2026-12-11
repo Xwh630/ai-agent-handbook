@@ -1,6 +1,6 @@
-﻿---
+---
 适配框架版本: 通用 N/A
-最后校验: 2026-10-16
+最后校验: 2026-12-11
 上游变更监控: N/A
 ---
 
@@ -123,40 +123,48 @@
 | **Agent Skills** | 智能体技能 | 一种标准化的 Agent 能力封装方式，包含描述、脚本、参考资料 | 类似"插件"，但语义更丰富 |
 | **Context Engineering** | 上下文工程 | 系统性地优化 Agent 能"看到"的信息，而不是优化模型本身 | 比 Prompt Engineering 高一个维度 |
 | **Context Rot** | 上下文腐化 | 对话越长，历史信息越杂乱，Agent 表现越差的现象 | 长对话的头号杀手 |
-| **Compaction** | 上下文压缩 | 把长对话/历史信息提炼成结构化笔记，节省 token | 压缩比可达 8:1，信息保留率 > 95% |
-| **A2A (Agent-to-Agent)** | 智能体互联 | Agent 之间互相通信、委派任务、交换结果的协议 | Google 牵头，v1.0 2026 年 GA |
+| **Compaction** | 上下文压缩 | 把长对话/历史信息提炼成结构化笔记，节省 token | 压缩比与信息损失必须由评测记录证明 |
+| **A2A (Agent-to-Agent)** | 智能体互联 | Agent 之间互相通信、委派任务、交换结果的协议 | 开放式协议；版本与托管信息以官方规范为准 |
 | **Agent Card** | 智能体名片 | 描述一个 Agent 能力、接口、权限的标准化元数据 | A2A 协议的核心概念 |
 | **Harness Engineering** | 驾驭工程 | 围绕任务边界、上下文管理、状态持久化等的 Agent 工程体系 | 2026 年 Agent 竞争的核心赛道 |
 | **Harness** | 驾驭层/套索 | Agent 的"操作系统层"，负责调度、状态、安全、成本控制 | 模型之上、应用之下 |
+| **Agent ROS** | Agent 可靠性操作系统 | 用契约、运行证据、对抗测试和持续验证管理 Agent 可靠性的工程模型 | 本章第 25 章与 `handbook assess` 的共同对象 |
+| **Readiness Contract** | 就绪契约 | 声明 Agent 八维能力、边界与证据路径的机器可读文件 | `handbook.contract.yaml` / `.json` |
+| **Evidence Ladder** | 证据阶梯 | E0 未声明、E1 已声明、E2 已演练、E3 已对抗测试、E4 持续验证 | 级别由证据种类与判定规则决定，作者不能自报 |
+| **Evidence Provenance** | 证据来源 | 谁、何时、基于哪个 revision、用什么命令产生了证据 | 文件名本身不等于 provenance |
+| **Attestation** | 受信证明 | 由受控 CI、签名系统或审计系统背书的运行记录 | 自报 `passed: true` 不是 attestation |
+| **Reason Code** | 原因码 | 报告里稳定、机器可读的缺口原因 | 如 `file_missing`、`test_definition_missing` |
+| **Freshness Window** | 新鲜度窗口 | 证据保持有效的时间范围 | v2.1 计划把过期证据自动降级 |
+| **Static Gate** | 静态门禁 | 只检查契约、文件和声明式断言，不执行项目代码 | 不能替代运行时安全测试 |
 | **Mods** | 模组/扩展包 | Claude Code 等 Agent IDE 的扩展机制，类似 VSCode 插件 | 与 Skills 概念相近但生态不同 |
 | **Guardrail** | 护栏/安全围栏 | 防止 Agent 输出违规内容、执行危险操作的机制 | 输入过滤 + 输出校验 + 权限控制 |
 | **Evals** | 评测体系 | 系统衡量 Agent 能力/质量的方法与数据集 | 从"答案对不对"到"过程合不合理" |
-| **LLM-as-Judge** | 大模型裁判 | 用 LLM 来给另一个 LLM 的回答打分 | 评测的主流方法之一 |
-| **GAIA** | — | 端到端通用 AI 助手评测基准，Level 3 被认为是实用门槛 | 长任务评测的黄金标准 |
+| **LLM-as-Judge** | 大模型裁判 | 用 LLM 来给另一个 LLM 的回答打分 | 必须配 rubric、校准和人工抽检 |
+| **GAIA** | — | 端到端通用 AI 助手评测基准 | 关注真实任务，不等于生产可靠性认证 |
 | **METR** | — | 长任务评测框架，关注真实世界复杂任务的完成率 | 轨迹级评测代表 |
 | **Trajectory Evaluation** | 轨迹级评测 | 不只看最终答案，还要看 Agent 的中间步骤是否合理 | 更接近真实使用场景 |
 | **AG-UI** | Agent 图形界面协议 | Agent 与前端界面交互的流式事件协议 | 协议分层中的"表现层" |
 | **AP2** | Agent 支付协议 | Agent 自主完成支付/授权的协议标准 | Agentic Commerce 的基础设施 |
 | **Computer Use** | 计算机操作 | 让模型直接操作 GUI 界面（点击、输入、截图理解） | browser-use、UI-TARS 是代表 |
-| **SWE-bench** | 软件工程基准 | 衡量 AI 写代码能力的标准评测集，从真实 GitHub issue 来 | DeepSeek Harness 常年霸榜 |
+| **SWE-bench** | 软件工程基准 | 衡量 AI 写代码能力的评测集，从真实 GitHub issue 来 | 数据集版本与 harness 口径必须同时报告 |
 | **Prompt Injection** | 提示注入 | 通过构造特殊输入让 Agent 忽略系统提示、执行恶意指令 | Agent 安全的头号威胁 |
-| **Tool Convergence** | 工具收敛 | 减少 Agent 可用工具数量（如从 46 → 15），反而提升效果 | 工具不是越多越好 |
+| **Tool Convergence** | 工具收敛 | 按任务缩减可用工具集，减少选择噪音和上下文成本 | 是否提升效果必须由对照评测证明 |
 | **JIT Retrieval** | 即时检索 | 需要时才去查资料，而不是把所有资料都塞进上下文 | 上下文工程的核心策略之一 |
-| **Sub-agent Isolation** | 子 Agent 隔离 | 把子任务交给独立的子 Agent 完成，主 Agent 只拿结果 | 研究类任务评测 +90.2% |
+| **Sub-agent Isolation** | 子 Agent 隔离 | 把子任务交给独立的子 Agent 完成，主 Agent 只拿结果 | 隔离会改变上下文和成本，需按任务验证 |
 | **Structured Notes** | 结构化笔记 | 用固定格式记录关键信息，而非保存原始对话全文 | Compaction 的主要产出形式 |
 | **Agentic Commerce** | 智能体商务 | Agent 自主完成购物、支付、签约等商业行为 | AP2 协议是其基础设施 |
-| **Superpowers** | — | 知名 Agent Skills 框架，295K⭐，定义了 Skills 的工程范式 | Skills 生态的标杆项目 |
-| **Freshness** | 新鲜度 | 技术文档/教程与最新版本的同步程度 | Agent 领域内容半衰期约 3 个月 |
+| **Superpowers** | — | 以 Skills 组织 Agent 能力的开源工程实践之一 | 热度与版本应当实时查询，不写死 star 数 |
+| **Freshness** | 新鲜度 | 技术文档/教程与最新版本的同步程度 | Agent 内容变化快，必须保留校验日期 |
 | **Radar** | 雷达/周刊 | 定期追踪行业动态的栏目形式 | 本手册的每周更新栏目 |
 | **Codespaces** | 云端开发环境 | GitHub 提供的一键云端开发环境，零配置启动项目 | `.devcontainer/` 目录定义 |
-| **Progressive Disclosure** | 渐进式披露 | Skills 的四阶段加载：先只暴露元信息 → 命中后加载正文 → 需要时读资源 → 按需跑脚本 | 让 20 个 skill 常驻只需约 2,000 token |
-| **Advertise Stage** | 广告阶段 | 渐进式披露第一阶段：所有 skill 的 name + description 常驻系统提示 | 每个 skill 约 100 token 的固定成本 |
+| **Progressive Disclosure** | 渐进式披露 | 先暴露元信息 → 命中后加载正文 → 需要时读资源 → 按需运行脚本 | 常驻 token 成本应由实际 skill 描述测量 |
+| **Advertise Stage** | 广告阶段 | 渐进式披露第一阶段：skill 的 name + description 常驻系统提示 | 描述越短不一定越好，必须兼顾触发准确率 |
 | **allowed-tools** | 预授权工具 | SKILL.md frontmatter 字段，声明该技能可免询问直接使用的工具 | 实验性字段，各客户端支持程度不一 |
 | **Token Budget** | 令牌预算 | 给 skill 正文或上下文划定的 token 消耗上限，超出就该拆分 | SKILL.md 正文建议 < 5,000 token |
 | **Attention Budget** | 注意力预算 | 模型能有效处理的信息总量上限，是上下文工程的根本约束 | Transformer 的 n² 注意力决定了它稀缺 |
-| **Token Composition** | 令牌构成 | 一次 Agent 轮次中各部分 token 的占比结构 | 用户真正的问题往往只占 3% |
+| **Token Composition** | 令牌构成 | 一次 Agent 轮次中各部分 token 的占比结构 | 用实际 trace 统计，不使用未标来源的固定比例 |
 | **Agentic IDE** | AI 原生 IDE | 以 Agent 为核心（而非以编辑区为核心）的集成开发环境 | Trae、Windsurf 是代表形态 |
-| **Persistent Agent Memory** | 跨会话持久记忆 | 让 Agent 在一次会话中学到的东西能被下次会话复用的机制 | claude-mem（96K⭐）是该方向的现象级项目 |
+| **Persistent Agent Memory** | 跨会话持久记忆 | 让 Agent 在一次会话中学到的东西能被下次会话复用的机制 | 需要过期、纠错和隐私删除机制 |
 | **Guardian Agent** | 守护智能体 | 独立于主 Agent 之外、专门盯着主 Agent 行为并拦截风险的 Agent | 不做业务，只做审查，是 Prompt Injection 的结构性防线 |
 | **Escalation** | 升级/上报 | Agent 遇到无法自主推进的情况时，把控制权交还给人类的机制 | Harness 失败分级的最终兜底（对应第 25 章 L4） |
 | **Sandbox** | 沙箱 | 隔离的执行环境，Agent 的破坏性操作只能作用于沙箱内 | Container / VM / gVisor 是常见实现形态 |
@@ -174,7 +182,7 @@
 | **Budget Guard** | 预算守卫 | 在每一步前检查步数/token/时间预算，超限立刻停机 | 第 25 章 MiniHarness 里的 `_check_budget()` |
 | **Session Replay** | 会话回放 | 把一次 Agent 运行的完整轨迹重放出来做调试或评测 | 等价于生产环境的"行车记录仪" |
 | **Tool Router** | 工具路由 | 工具过多时先用一个小模型/检索器挑出候选工具，再交给主模型 | 与 Progressive Disclosure 配合解决工具膨胀 |
-| **Context Caching** | 上下文缓存 | 把重复的上下文前缀缓存起来复用，降低首 token 延迟与成本 | Anthropic / DeepSeek 均支持，命中可省 90% 费用 |
+| **Context Caching** | 上下文缓存 | 把重复的上下文前缀缓存起来复用，降低首 token 延迟与成本 | 命中规则、价格与有效期以供应商当期文档为准 |
 
 ---
 
