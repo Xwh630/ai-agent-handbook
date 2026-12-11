@@ -69,6 +69,7 @@ dmypy.json
 
 # Pytest
 .pytest_cache/
+uv.lock
 
 # Coverage
 .htmlcov/
