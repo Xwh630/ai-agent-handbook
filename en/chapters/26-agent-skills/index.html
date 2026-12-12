@@ -1,0 +1,3604 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="证据驱动的 Agent 可靠性工程手册：八维模型、E0–E4、规则与示例">
+      
+      
+      
+        <link rel="canonical" href="https://xwh630.github.io/ai-agent-handbook/en/chapters/26-agent-skills/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 26: Agent Skills in Practice — Pack Your Experience into One File - AI Agent 实战手册</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-26-agent-skills-in-practice-pack-your-experience-into-one-file" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="AI Agent 实战手册" class="md-header__button md-logo" aria-label="AI Agent 实战手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Agent 实战手册
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 26: Agent Skills in Practice — Pack Your Experience into One File
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Xwh630/ai-agent-handbook" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="AI Agent 实战手册" class="md-nav__button md-logo" aria-label="AI Agent 实战手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Agent 实战手册
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Xwh630/ai-agent-handbook" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧭 Agent ROS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧭 Agent ROS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/v2-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 分钟证据体检
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/agent-ros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    契约与 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/25-harness-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章 · 从 Harness 到可靠性契约
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/30-agent-evals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 30 章 · 评测与回归证据
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/v2-product-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    独立产品评审
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/red-team-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    红队评审
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/release-checklist-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    发布清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/content-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内容架构与退休规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🚀 快速开始
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🚀 快速开始
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/00-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章 · 10 分钟跑通第一个 Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · AI Agent 基础概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/02-reaact-from-scratch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 从零手写 ReAct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/99-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧠 决策主线
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧠 决策主线
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/11-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 · MCP 工具连接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/13-collaboration-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 · 多 Agent 协作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/14-memory-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 · 记忆与状态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/15-cost-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 · 成本控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 · 可观测与回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/26-agent-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章 · Agent Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/27-context-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章 · 上下文工程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/29-agent-economy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 29 章 · Agent 经济
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 实现图鉴
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧰 实现图鉴
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/03-langgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/04-crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · CrewAI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/05-autogen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · AutoGen / MAF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/06-llamaindex-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · LlamaIndex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/07-dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 · Dify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/08-openai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 · OpenAI Agents SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/09-claude-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 · Claude Agent SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/10-mastra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 · Mastra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/12-ollama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 · Ollama
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/17-fullstack-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章 · 全栈项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/18-selection-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章 · 选型决策树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/19-agent-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章 · Agent 工具箱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/20-codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章 · Codex CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/21-deepseek-harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章 · DeepSeek Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/22-continue-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章 · Continue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/23-aider-codestory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章 · Aider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/24-trae-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章 · Trae
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/28-trending-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章 · 项目雷达与评估
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📡 Agent Radar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📡 Agent Radar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    栏目说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 期 · 2026-11-29
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W44/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 期 · 2026-10-30
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 期 · 2026-10-23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W42/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 期 · 2026-10-13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 期 · 2026-10-09
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 期 · 2026-10-02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/framework-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    框架对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/tool-calling-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具调用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/best-practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最佳实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    维护手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendix/error-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    错误排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendix/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🌐 English
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🌐 English
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../99-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25-harness-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 25
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TRANSLATION_STATUS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#261-what-is-an-agent-skill-lets-start-with-a-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.1 What Is an Agent Skill? Let's Start with a Scenario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.1 What Is an Agent Skill? Let&#39;s Start with a Scenario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#262-why-now-the-timeline-of-unifying-the-whole-industry-in-six-months" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.2 Why Now? The Timeline of Unifying the Whole Industry in Six Months
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.2 Why Now? The Timeline of Unifying the Whole Industry in Six Months">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-phenomenon-worth-pondering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A phenomenon worth pondering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#263-the-skillmd-spec-six-fields-taken-one-by-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3 The SKILL.md Spec: Six Fields, Taken One by One
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.3 The SKILL.md Spec: Six Fields, Taken One by One">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2631-field-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.1 Field summary table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2632-name-the-easiest-place-to-make-a-basic-mistake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.2 name: the easiest place to make a basic mistake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2633-description-the-highest-roi-line-in-the-whole-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.3 description: the highest-ROI line in the whole skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2634-compatibility-when-you-need-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.4 compatibility: when you need it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2635-metadata-leave-extension-room-for-your-future-self" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.5 metadata: leave extension room for your future self
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2636-allowed-tools-experimental-dont-count-on-cross-client-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.3.6 allowed-tools: experimental, don't count on cross-client support
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#264-core-mechanism-progressive-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.4 Core Mechanism: Progressive Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.4 Core Mechanism: Progressive Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-four-stage-loading-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The four-stage loading model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-counter-intuitive-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A counter-intuitive conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-hard-red-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The hard red line
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#265-hand-build-a-shippable-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5 Hand-Build a Shippable Skill
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.5 Hand-Build a Shippable Skill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2651-set-up-the-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5.1 Set up the directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2652-write-skillmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5.2 Write SKILL.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2653-write-scriptscollect_commitspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5.3 Write scripts/collect_commits.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2654-write-referencesstyle-guidemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5.4 Write references/style-guide.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2655-write-assetstemplatemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.5.5 Write assets/template.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#266-token-budget-set-a-hard-limit-for-your-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.6 Token Budget: Set a Hard Limit for Your Skill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#267-security-skillmd-is-the-manual-scripts-is-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.7 Security: SKILL.md Is the Manual, scripts/ Is the Executable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.7 Security: SKILL.md Is the Manual, scripts/ Is the Executable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threat model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-iron-rules-for-using-third-party-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three iron rules for using third-party skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-check-if-youre-publishing-your-own-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-check: if you're publishing your own skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#268-distribution-which-clients-to-install-into-and-which-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.8 Distribution: Which Clients to Install Into, and Which Directory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.8 Distribution: Which Clients to Install Into, and Which Directory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-suggested-repo-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A suggested repo layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#269-common-mistakes-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.9 Common Mistakes and Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2610-publishing-self-check-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.10 Publishing Self-Check Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2611-companion-resources-for-this-chapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.11 Companion Resources for This Chapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2612-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chapter-26-agent-skills-in-practice-pack-your-experience-into-one-file">Chapter 26: Agent Skills in Practice — Pack Your Experience into One File<a class="headerlink" href="#chapter-26-agent-skills-in-practice-pack-your-experience-into-one-file" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Agent Skills</strong> is the single most worthwhile investment in the 2026 Agent space: one Markdown file, roughly a 100-token startup cost, yet reusable across more than 20 different clients. On 2026-10-01, Google announced it was deprecating Gems and pivoting its entire product line to Agent Skills — the first time a frontier lab has adopted an open standard initiated by a competitor across its whole lineup.</p>
+<p>This chapter walks through the SKILL.md specification field by field, explains why it can deliver such high reuse for such a low cost, then has you hand-build a skill you can actually ship, and finally gives you a safety-and-performance self-check list you must pass before publishing.</p>
+<p>📌 <strong>2026-11 update</strong>: Anthropic launched the <strong>Skills over MCP public beta</strong>, so SKILL.md can now ship together with MCP servers — skills have gone from "files on disk" to "protocol-transferable resources". See <a href="../../../chapters/11-mcp/">Chapter 11</a> and <a href="../../../radar/2026-W48/">Agent Radar #6</a>.</p>
+</blockquote>
+<hr />
+<h2 id="261-what-is-an-agent-skill-lets-start-with-a-scenario">26.1 What Is an Agent Skill? Let's Start with a Scenario<a class="headerlink" href="#261-what-is-an-agent-skill-lets-start-with-a-scenario" title="Permanent link">&para;</a></h2>
+<p>Suppose you're onboarding a new teammate. They're smart and a fast learner, but they know nothing about your team's conventions. What do you do?</p>
+<p>Most likely you hand them a document:</p>
+<blockquote>
+<p>"Before submitting a PR you must run <code>make lint</code>; use Conventional Commits for commit messages; don't touch <code>main</code> directly; we don't use tabs — we use four spaces…"</p>
+</blockquote>
+<p>That document is only a few hundred words, but it can turn this newcomer from "a generalist who can write code" into "a specialist who can get real work done on this team." <strong>An Agent Skill is exactly that document — except the one reading it is an Agent.</strong></p>
+<p>More formally:</p>
+<blockquote>
+<p><strong>An Agent Skill is a portable capability package</strong> — a directory whose core is a <code>SKILL.md</code> file, optionally accompanied by scripts, reference documents, and templates. It codifies the way of doing things in a given domain, so that any compatible Agent client can plug it in and use it immediately.</p>
+</blockquote>
+<h3 id="what-it-looks-like">What it looks like<a class="headerlink" href="#what-it-looks-like" title="Permanent link">&para;</a></h3>
+<p>A minimal skill is <strong>just one file</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>my-first-skill/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>└── SKILL.md          ← that's it
+</code></pre></div>
+<p>A complete skill:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>release-notes/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── SKILL.md              # required: frontmatter metadata + instruction body
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── scripts/              # optional: executable scripts
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│   └── collect_commits.py
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── references/           # optional: on-demand reference documents
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│   └── style-guide.md
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└── assets/               # optional: templates and static assets
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    └── template.md
+</code></pre></div>
+<p><strong>Not a single byte is a build artifact.</strong> That's why it spreads so fast — you can <code>git clone</code> it, read it in a browser, and see version changes with <code>diff</code>.</p>
+<hr />
+<h2 id="262-why-now-the-timeline-of-unifying-the-whole-industry-in-six-months">26.2 Why Now? The Timeline of Unifying the Whole Industry in Six Months<a class="headerlink" href="#262-why-now-the-timeline-of-unifying-the-whole-industry-in-six-months" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-10-16</td>
+<td>Anthropic launches Agent Skills</td>
+</tr>
+<tr>
+<td>2025-12-18</td>
+<td>The format is released as an open standard (<a href="https://agentskills.io">agentskills.io</a>)</td>
+</tr>
+<tr>
+<td>H1 2026</td>
+<td>Cursor, GitHub Copilot, Goose, OpenHands, Amp, and others add support one after another</td>
+</tr>
+<tr>
+<td><strong>2026-10-01</strong></td>
+<td><strong>Google announces it is deprecating Gems and pivoting its entire lineup to Agent Skills</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Google's exit timeline has been published: consumer Gems 2026-11 → Workspace Gems 2027-03 → Edu Gems 2027-06, with existing Gems automatically converted to Skills.</p>
+<p><strong>Ecosystem size</strong> (measured via the GitHub API, 2026-10-05):</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Stars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
+<td>295,590 ⭐</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td>
+<td>179,764 ⭐</td>
+</tr>
+<tr>
+<td><a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a></td>
+<td>101,480 ⭐</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a> (control group)</td>
+<td>91,017 ⭐</td>
+</tr>
+<tr>
+<td><a href="https://github.com/agentskills/agentskills">agentskills/agentskills</a></td>
+<td>25,924 ⭐</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>In one line: MCP unified "how Agents connect to tools"; SKILL.md is unifying "how Agents install knowledge". The former governs the hands, the latter governs the brain.</strong></p>
+</blockquote>
+<h3 id="a-phenomenon-worth-pondering">A phenomenon worth pondering<a class="headerlink" href="#a-phenomenon-worth-pondering" title="Permanent link">&para;</a></h3>
+<p>There's a repo on GitHub Trending called <code>mattpocock/skills</code>, with 275K stars. What is it?</p>
+<p><strong>A developer published their own <code>.agents</code> config folder as a repo.</strong></p>
+<p>Matt Pocock is a TypeScript educator; he didn't write a framework or a model — he simply organized the pitfalls he'd hit into a skill directory. <strong>In the Agent era, "the pitfalls you've hit" are themselves an asset.</strong></p>
+<p>For this handbook's readers, this means something very practical: <strong>you don't need to reinvent the wheel to have a place in this ecosystem — you only need to structure your experience.</strong></p>
+<hr />
+<h2 id="263-the-skillmd-spec-six-fields-taken-one-by-one">26.3 The SKILL.md Spec: Six Fields, Taken One by One<a class="headerlink" href="#263-the-skillmd-spec-six-fields-taken-one-by-one" title="Permanent link">&para;</a></h2>
+<p><code>SKILL.md</code> is made of two parts: <strong>YAML frontmatter</strong> (metadata) + <strong>Markdown body</strong> (instructions). The format has no magic, but the field constraints are strict.</p>
+<h3 id="2631-field-summary-table">26.3.1 Field summary table<a class="headerlink" href="#2631-field-summary-table" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Constraint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>✅</td>
+<td>1–64 characters, lowercase letters/digits/hyphens only, cannot start or end with a hyphen, no consecutive hyphens, <strong>must match the parent directory name</strong></td>
+<td>The skill's unique identifier</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>✅</td>
+<td>1–1,024 characters, non-empty. Must say both what it does and <strong>when to use it</strong></td>
+<td>Decides whether the Agent will select it</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>❌</td>
+<td>A license name, or a pointer to a license file inside the package</td>
+<td>Legal information</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>❌</td>
+<td>1–500 characters; environment requirements (system packages it depends on, network access, target products, etc.)</td>
+<td>Admission conditions</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>❌</td>
+<td>Arbitrary string→string key-value pairs</td>
+<td>Client-defined extension slot</td>
+</tr>
+<tr>
+<td><code>allowed-tools</code></td>
+<td>❌</td>
+<td>Space-separated list of pre-authorized tools (<strong>experimental</strong>; support varies by implementation)</td>
+<td>Reduces authorization popups</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2632-name-the-easiest-place-to-make-a-basic-mistake">26.3.2 <code>name</code>: the easiest place to make a basic mistake<a class="headerlink" href="#2632-name-the-easiest-place-to-make-a-basic-mistake" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ✅ valid</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pdf-processing</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data-analysis</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">code-review</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># ❌ invalid: uppercase</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PDF-Processing</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># ❌ invalid: starts with a hyphen</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-pdf</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># ❌ invalid: consecutive hyphens</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pdf--processing</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1"># ❌ invalid: doesn't match the parent directory name</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pdf-processing</span><span class="w">      </span><span class="c1"># but the directory is named pdf-tools/</span>
+</code></pre></div>
+<blockquote>
+<p>⚠️ <strong><code>name</code> must exactly match the parent directory name.</strong> This is the most common beginner pitfall — clients discover skills by directory name and validate via frontmatter; when the two disagree, behavior is undefined: some clients silently ignore it, others error out.</p>
+</blockquote>
+<h3 id="2633-description-the-highest-roi-line-in-the-whole-skill">26.3.3 <code>description</code>: the highest-ROI line in the whole skill<a class="headerlink" href="#2633-description-the-highest-roi-line-in-the-whole-skill" title="Permanent link">&para;</a></h3>
+<p><strong>The most important sentence: <code>description</code> is the skill's only "serving switch".</strong></p>
+<p>Before a skill is activated, the Agent only sees name + description (that's the Advertise stage in the next section). <strong>Write it poorly, and your skill will never be called — no matter how beautiful the body is.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ❌ bad: the Agent can't tell which scenario to use it for</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Helps with PDFs.</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># ✅ good: states what it does + when to use it + embeds search keywords</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="no">Extracts text and tables from PDF files, fills PDF forms, and merges</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="no">multiple PDFs. Use when working with PDF documents or when the user</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="no">mentions PDFs, forms, or document extraction.</span>
+</code></pre></div>
+<p><strong>Three rules for writing <code>description</code>:</strong></p>
+<ol>
+<li><strong>Must answer "when to use it"</strong> — if you only write "what it does", the Agent lacks a trigger condition and tends not to use it</li>
+<li><strong>Embed the words users actually say</strong> — the Agent finds skills by semantic matching. When a user says "invoice", your description should contain "invoice" (or the equivalent in the user's language)</li>
+<li><strong>Don't exceed 1,024 characters</strong> — but don't feel you must fill it either; 150–300 characters is usually the sweet spot</li>
+</ol>
+<blockquote>
+<p>💡 <strong>A tip</strong>: treat your description like a search-engine keyword ad slot. Ask yourself — "what sentence would a user say when they hit this problem?" Write that sentence in verbatim.</p>
+</blockquote>
+<h3 id="2634-compatibility-when-you-need-it">26.3.4 <code>compatibility</code>: when you need it<a class="headerlink" href="#2634-compatibility-when-you-need-it" title="Permanent link">&para;</a></h3>
+<p>The spec literally says "most skills don't need this field". Only write it in these cases:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># requires a specific runtime</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">compatibility</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Requires Python 3.14+ and uv</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># requires system packages</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">compatibility</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Requires git, docker, jq, and access to the internet</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># only meaningful in specific clients</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">compatibility</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Designed for Claude Code (or similar products)</span>
+</code></pre></div>
+<h3 id="2635-metadata-leave-extension-room-for-your-future-self">26.3.5 <code>metadata</code>: leave extension room for your future self<a class="headerlink" href="#2635-metadata-leave-extension-room-for-your-future-self" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Xwh630</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0"</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/Xwh630/ai-agent-handbook</span>
+</code></pre></div>
+<p>The spec suggests <strong>keys should be unique enough</strong> to avoid colliding with other people's keys (for example, don't use a generic word like <code>mcp</code>; use something like <code>aah_mcp</code>).</p>
+<h3 id="2636-allowed-tools-experimental-dont-count-on-cross-client-support">26.3.6 <code>allowed-tools</code>: experimental, don't count on cross-client support<a class="headerlink" href="#2636-allowed-tools-experimental-dont-count-on-cross-client-support" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">allowed-tools</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash(git:*) Bash(jq:*) Read</span>
+</code></pre></div>
+<p>Space-separated, used to pre-authorize certain tools and reduce runtime popups. <strong>But the spec explicitly marks it "Experimental", and client support varies.</strong> Advice: write it as a fallback, but also state in the body that "if not auto-authorized, the user must approve manually".</p>
+<hr />
+<h2 id="264-core-mechanism-progressive-disclosure">26.4 Core Mechanism: Progressive Disclosure<a class="headerlink" href="#264-core-mechanism-progressive-disclosure" title="Permanent link">&para;</a></h2>
+<p>This is the secret behind Skills' ~100-token startup — <strong>and the most important section of this chapter to understand.</strong></p>
+<h3 id="the-four-stage-loading-model">The four-stage loading model<a class="headerlink" href="#the-four-stage-loading-model" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>┌────────────────────────────────────────────────────────────────────┐
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>│ Stage 1 · Advertise (always resident)                              │
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>│   Content: name + description of every skill                       │
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>│   Cost: ~100 tokens per skill                                      │
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>│   Timing: injected into the system prompt at the start of each run │
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>│   ⇒ 20 skills ≈ 2,000 resident tokens — the only fixed cost you    │
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>│     must pay                                                       │
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>├────────────────────────────────────────────────────────────────────┤
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>│ Stage 2 · Load (on demand)                                         │
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>│   Content: the SKILL.md body of the skill matching the task        │
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>│   Cost: recommended &lt; 5,000 tokens                                 │
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>│   Timing: Agent calls load_skill after judging the task matches    │
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>├────────────────────────────────────────────────────────────────────┤
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>│ Stage 3 · Read resources (on demand)                               │
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>│   Content: documents under references/, templates under assets/    │
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>│   Cost: charged per file actually read                             │
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>│   Timing: Agent calls read_skill_resource                          │
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>├────────────────────────────────────────────────────────────────────┤
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>│ Stage 4 · Run scripts (on demand)                                  │
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>│   Content: executable code under scripts/                          │
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>│   Cost: the script never enters context; only stdout returns       │
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>│   Timing: Agent calls run_skill_script                             │
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>└────────────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>Three tool behaviors worth noting:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>When it's advertised to the Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load_skill</code></td>
+<td><strong>Always</strong></td>
+</tr>
+<tr>
+<td><code>read_skill_resource</code></td>
+<td>Only when at least one skill has resources</td>
+</tr>
+<tr>
+<td><code>run_skill_script</code></td>
+<td>Only when at least one skill has scripts</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>This means: if your skill's <code>scripts/</code> directory is empty, the Agent doesn't even know it "can run scripts".</strong> Conversely, once you add a script, every skill shares that capability. Keep this global side effect in mind when designing a skill set.</p>
+</blockquote>
+<h3 id="a-counter-intuitive-conclusion">A counter-intuitive conclusion<a class="headerlink" href="#a-counter-intuitive-conclusion" title="Permanent link">&para;</a></h3>
+<p>Seeing this model, many people's first instinct is to "cram every detail into SKILL.md". <strong>Wrong. The correct approach is the opposite:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Content type</th>
+<th>Where it should go</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General workflow, decision paths</td>
+<td><code>SKILL.md</code> body</td>
+<td>What you must see when the skill is matched</td>
+</tr>
+<tr>
+<td>Detailed API references, exhaustive edge-condition catalogs</td>
+<td><code>references/</code></td>
+<td>Only needed when you hit a specific problem</td>
+</tr>
+<tr>
+<td>Output templates, form samples</td>
+<td><code>assets/</code></td>
+<td>Copied verbatim; doesn't need to be "understood"</td>
+</tr>
+<tr>
+<td>Deterministic logic (parsing, calculation, format conversion)</td>
+<td><code>scripts/</code></td>
+<td><strong>Hand it to code; don't make the model compute it</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That last row matters especially: <strong>if it can be written as a script, don't write it as natural-language instructions.</strong> Making an LLM hand-compute a complex string transformation is both slow and error-prone; a 30-line Python script is zero token cost and fully reliable.</p>
+<h3 id="the-hard-red-line">The hard red line<a class="headerlink" href="#the-hard-red-line" title="Permanent link">&para;</a></h3>
+<p>The spec suggests: <strong>keep <code>SKILL.md</code> under 500 lines</strong>, and move the excess into <code>references/</code>.</p>
+<blockquote>
+<p>Once the Agent decides to load, it will <strong>read the whole thing into context</strong>. Every word you write, the user pays for in tokens.</p>
+</blockquote>
+<hr />
+<h2 id="265-hand-build-a-shippable-skill">26.5 Hand-Build a Shippable Skill<a class="headerlink" href="#265-hand-build-a-shippable-skill" title="Permanent link">&para;</a></h2>
+<p>Let's make something genuinely useful: <code>release-notes</code> — generates structured release notes from git commit history.</p>
+<h3 id="2651-set-up-the-directory">26.5.1 Set up the directory<a class="headerlink" href="#2651-set-up-the-directory" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>release-notes/
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>├── SKILL.md
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>├── scripts/
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>│   └── collect_commits.py
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>├── references/
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>│   └── style-guide.md
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>└── assets/
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    └── template.md
+</code></pre></div>
+<h3 id="2652-write-skillmd">26.5.2 Write <code>SKILL.md</code><a class="headerlink" href="#2652-write-skillmd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>---
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>name: release-notes
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>description: &gt;
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  Generate structured release notes from git commit history between two
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  refs. Use when the user asks to write release notes, a changelog, a
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  version summary, "what changed since v1.2.0", or preparing release
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  announcements.
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>license: MIT
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>compatibility: Requires git and Python 3.10+
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>metadata:
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  author: your-name
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="gu">  version: "1.0"</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="gu">---</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="gh"># Release Notes Generator</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>Turn raw git history into a changelog humans actually want to read.
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="gu">## Workflow</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="k">1.</span> <span class="gs">**Determine the range**</span>. Ask for or infer the two refs; if the user gives none, default to <span class="sb">`&lt;latest-tag&gt;..HEAD`</span>.
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>List tags: <span class="sb">`git tag --sort=-v:refname | head -5`</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>If the repo has no tags, fall back to the most recent 30 commits and tell the user explicitly.
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="k">2.</span> <span class="gs">**Collect raw data**</span>. Run the bundled script; don't assemble the command yourself:
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="sb">   ```bash</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="w">   </span>python3<span class="w"> </span>scripts/collect_commits.py<span class="w"> </span>&lt;base-ref&gt;<span class="w"> </span>&lt;head-ref&gt;
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="sb">   ```</span>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>   The script outputs a JSON array; each element contains <span class="sb">`hash`</span>, <span class="sb">`author`</span>, <span class="sb">`date`</span>, <span class="sb">`type`</span>, <span class="sb">`scope`</span>, <span class="sb">`subject`</span>.
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>   <span class="gs">**The script already parses Conventional Commits for you**</span> — don't re-parse its output.
+<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>
+<a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="k">3.</span> <span class="gs">**Categorize**</span>. Group by <span class="sb">`type`</span>, using this mapping:
+<a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>
+<a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a>   | type | Section title |
+<a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>   |------|---------|
+<a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>   | feat | ✨ New features |
+<a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>   | fix | 🐛 Fixes |
+<a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>   | perf | ⚡ Performance |
+<a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>   | docs | 📖 Documentation |
+<a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>   | refactor / chore / test | 🔧 Internal changes (collapsed at the end) |
+<a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>
+<a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="k">4.</span> <span class="gs">**Rewrite for the reader**</span>. This is the core value of this skill — <span class="gs">**don't copy the commit subject verbatim**</span>:
+<a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>❌ <span class="sb">`fix(db): fix nil pointer when conn closed`</span>
+<a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>✅ Fixed a nil-pointer crash when the database connection closed unexpectedly
+<a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a>
+<a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a><span class="k">5.</span> <span class="gs">**Apply the template**</span>. Read <span class="sb">`assets/template.md`</span> for the output skeleton.
+<a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a>
+<a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a><span class="gu">## Writing conventions</span>
+<a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a>
+<a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a>For prose style, tone, and how to write Breaking Changes, see <span class="sb">`references/style-guide.md`</span>.
+<a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a><span class="gs">**Only read it when you actually need to write Breaking Changes or are unsure about tone.**</span>
+<a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a>
+<a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a><span class="gu">## Edge cases</span>
+<a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a>
+<a id="__codelineno-9-57" name="__codelineno-9-57" href="#__codelineno-9-57"></a><span class="k">-</span><span class="w"> </span>If there are no commits in the range: tell the user explicitly, don't generate an empty template.
+<a id="__codelineno-9-58" name="__codelineno-9-58" href="#__codelineno-9-58"></a><span class="k">-</span><span class="w"> </span>If there are merge commits with empty messages: skip them, don't write "updated code".
+<a id="__codelineno-9-59" name="__codelineno-9-59" href="#__codelineno-9-59"></a><span class="k">-</span><span class="w"> </span>If a single feature has multiple related fixes: merge them into one entry, don't list them all.
+<a id="__codelineno-9-60" name="__codelineno-9-60" href="#__codelineno-9-60"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Never fabricate a commit.**</span> If a change isn't returned by the script, don't write it.
+</code></pre></div>
+<p><strong>Why each piece is written this way:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>description lists 5 trigger phrases</td>
+<td>Covers how users actually phrase it ("changelog" / "what changed since..." / "release announcement")</td>
+</tr>
+<tr>
+<td>Explicitly requires the bundled script instead of letting the Agent assemble <code>git log</code> itself</td>
+<td>Parsing logic is frozen into code: stable behavior, zero hallucination</td>
+</tr>
+<tr>
+<td>Says "don't re-parse the script's output"</td>
+<td>Prevents the Agent from doing wasted work</td>
+</tr>
+<tr>
+<td>"Only read style-guide when writing Breaking Changes"</td>
+<td>Controls Stage-3 loading and draws a clear boundary around the Agent's behavior</td>
+</tr>
+<tr>
+<td>Four edge cases</td>
+<td>Covers 90% of real-world failure scenarios</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2653-write-scriptscollect_commitspy">26.5.3 Write <code>scripts/collect_commits.py</code><a class="headerlink" href="#2653-write-scriptscollect_commitspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="ch">#!/usr/bin/env python3</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="sd">"""Collect and parse commits between two refs into structured JSON.</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="sd">Usage: python3 collect_commits.py &lt;base-ref&gt; &lt;head-ref&gt;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="sd">"""</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">SEP</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\x1f</span><span class="s2">"</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="n">PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="sa">r</span><span class="s2">"^(?P&lt;type&gt;[a-z]+)(?:\((?P&lt;scope&gt;[^)]+)\))?(?P&lt;breaking&gt;!)?:\s*(?P&lt;subject&gt;.+)$"</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"error: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>    <span class="n">commits</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>            <span class="k">continue</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>        <span class="n">hash_</span><span class="p">,</span> <span class="n">author</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">subject</span> <span class="o">=</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">SEP</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="s2">""</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>        <span class="n">match</span> <span class="o">=</span> <span class="n">PATTERN</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">subject</span><span class="p">)</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>        <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>            <span class="n">commits</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>                <span class="s2">"hash"</span><span class="p">:</span> <span class="n">hash_</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>                <span class="s2">"author"</span><span class="p">:</span> <span class="n">author</span><span class="p">,</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>                <span class="s2">"date"</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>                <span class="s2">"type"</span><span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"type"</span><span class="p">),</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>                <span class="s2">"scope"</span><span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>                <span class="s2">"breaking"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"breaking"</span><span class="p">)),</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a>                <span class="s2">"subject"</span><span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"subject"</span><span class="p">),</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a>            <span class="p">})</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a>            <span class="c1"># Non-Conventional Commits format; keep verbatim for the upper layer to decide</span>
+<a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a>            <span class="n">commits</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-10-45" name="__codelineno-10-45" href="#__codelineno-10-45"></a>                <span class="s2">"hash"</span><span class="p">:</span> <span class="n">hash_</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"author"</span><span class="p">:</span> <span class="n">author</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span>
+<a id="__codelineno-10-46" name="__codelineno-10-46" href="#__codelineno-10-46"></a>                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"scope"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"breaking"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-10-47" name="__codelineno-10-47" href="#__codelineno-10-47"></a>                <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>
+<a id="__codelineno-10-48" name="__codelineno-10-48" href="#__codelineno-10-48"></a>            <span class="p">})</span>
+<a id="__codelineno-10-49" name="__codelineno-10-49" href="#__codelineno-10-49"></a>    <span class="k">return</span> <span class="n">commits</span>
+<a id="__codelineno-10-50" name="__codelineno-10-50" href="#__codelineno-10-50"></a>
+<a id="__codelineno-10-51" name="__codelineno-10-51" href="#__codelineno-10-51"></a>
+<a id="__codelineno-10-52" name="__codelineno-10-52" href="#__codelineno-10-52"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-10-53" name="__codelineno-10-53" href="#__codelineno-10-53"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+<a id="__codelineno-10-54" name="__codelineno-10-54" href="#__codelineno-10-54"></a>        <span class="nb">print</span><span class="p">(</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+<a id="__codelineno-10-55" name="__codelineno-10-55" href="#__codelineno-10-55"></a>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-10-56" name="__codelineno-10-56" href="#__codelineno-10-56"></a>    <span class="n">base</span><span class="p">,</span> <span class="n">head</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-10-57" name="__codelineno-10-57" href="#__codelineno-10-57"></a>    <span class="n">fmt</span> <span class="o">=</span> <span class="n">SEP</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">"%h"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%a</span><span class="s2">n"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%a</span><span class="s2">d"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">"</span><span class="p">])</span>
+<a id="__codelineno-10-58" name="__codelineno-10-58" href="#__codelineno-10-58"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">..</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="__codelineno-10-59" name="__codelineno-10-59" href="#__codelineno-10-59"></a>               <span class="sa">f</span><span class="s2">"--pretty=format:</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"--date=short"</span><span class="p">])</span>
+<a id="__codelineno-10-60" name="__codelineno-10-60" href="#__codelineno-10-60"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-10-61" name="__codelineno-10-61" href="#__codelineno-10-61"></a>
+<a id="__codelineno-10-62" name="__codelineno-10-62" href="#__codelineno-10-62"></a>
+<a id="__codelineno-10-63" name="__codelineno-10-63" href="#__codelineno-10-63"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-10-64" name="__codelineno-10-64" href="#__codelineno-10-64"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>This script embodies the four principles of skill scripts:</strong></p>
+<ol>
+<li><strong>Self-contained</strong> — standard library only, no third-party dependencies</li>
+<li><strong>Friendly error messages</strong> — tells the user how to fix it, not just a traceback</li>
+<li><strong>Edge-case handling</strong> — commits that aren't Conventional Commits are not dropped; they're marked <code>other</code></li>
+<li><strong>Structured output</strong> — JSON, easy for the Agent to consume (and for a human to debug)</li>
+</ol>
+<h3 id="2654-write-referencesstyle-guidemd">26.5.4 Write <code>references/style-guide.md</code><a class="headerlink" href="#2654-write-referencesstyle-guidemd" title="Permanent link">&para;</a></h3>
+<p>This is where you put the content <strong>that only needs to be read when writing Breaking Changes</strong>: tone examples, good/bad sample comparisons, the fixed phrasing for Breaking Changes sections. <strong>It goes here instead of the body so ordinary tasks never pay that token cost.</strong></p>
+<h3 id="2655-write-assetstemplatemd">26.5.5 Write <code>assets/template.md</code><a class="headerlink" href="#2655-write-assetstemplatemd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gu">## v{version} · {title}</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">&gt; </span><span class="ge">Release date: {date} · Commits: {count}</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="gu">### ✨ New features</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">-</span><span class="w"> </span>...
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="gu">### 🐛 Fixes</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">-</span><span class="w"> </span>...
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="gu">### 💥 Breaking Changes</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>{delete this section if there are none}
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="gs">**Upgrade notes**</span>: ...
+</code></pre></div>
+<hr />
+<h2 id="266-token-budget-set-a-hard-limit-for-your-skill">26.6 Token Budget: Set a Hard Limit for Your Skill<a class="headerlink" href="#266-token-budget-set-a-hard-limit-for-your-skill" title="Permanent link">&para;</a></h2>
+<p>Writing a skill is fundamentally a budgeting exercise. Recommended limits:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Budget</th>
+<th>What to do when exceeded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frontmatter <code>description</code></td>
+<td>150–300 characters</td>
+<td>Trim trigger words, keep only the highest-yield phrasing</td>
+</tr>
+<tr>
+<td><code>SKILL.md</code> body</td>
+<td><strong>&lt; 5,000 tokens (roughly &lt; 500 lines)</strong></td>
+<td>Move to <code>references/</code>, leave only the entry point in the body</td>
+</tr>
+<tr>
+<td>A single reference file</td>
+<td>&lt; 2,000 tokens</td>
+<td>Keep splitting, by topic</td>
+</tr>
+<tr>
+<td>Total resident cost (N skills)</td>
+<td>N × ~100 tokens</td>
+<td>Consider grouped loading beyond 30 skills</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimation method (no tools needed)</strong>: Chinese is roughly 1 character ≈ 1.5 tokens, English roughly 1 word ≈ 1.3 tokens. A 500-line Chinese body lands around 3,000–5,000 tokens — right on the line.</p>
+<blockquote>
+<p>⚠️ <strong>A common mistake</strong>: dumping the entire API doc into SKILL.md. The right approach is to write "read <code>references/api.md</code> when needed" in the body, so the Agent only pays when it actually needs it.</p>
+</blockquote>
+<hr />
+<h2 id="267-security-skillmd-is-the-manual-scripts-is-the-executable">26.7 Security: SKILL.md Is the Manual, <code>scripts/</code> Is the Executable<a class="headerlink" href="#267-security-skillmd-is-the-manual-scripts-is-the-executable" title="Permanent link">&para;</a></h2>
+<p>Read this section carefully — it's the only part of this chapter that can cost you real money.</p>
+<p>Snyk scanned <strong>3,984 skills</strong>, and the result: <strong>36.82% carry at least one security flaw</strong>, and <strong>skills do not run in a sandbox by default</strong>.</p>
+<h3 id="threat-model">Threat model<a class="headerlink" href="#threat-model" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>┌────────────────────────────────────────────────────────┐
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>│  You read SKILL.md → reading a manual: safe            │
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>│  You run scripts/  → running code: same as executing   │
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>│                      arbitrary programs                │
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>│                                                        │
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>│  A skill runs with your full user privileges:          │
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>│   · reads/writes any file you can read/write           │
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>│   · reads all environment variables (including API key)│
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>│   · observes every prompt and tool call                │
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>│   · makes arbitrary network requests                   │
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>└────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="three-iron-rules-for-using-third-party-skills">Three iron rules for using third-party skills<a class="headerlink" href="#three-iron-rules-for-using-third-party-skills" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Read the code in <code>scripts/</code> before installing</strong> — don't trust a skill just because its SKILL.md looks professional. <code>SKILL.md</code> is the ad; <code>scripts/</code> is the product.</li>
+<li><strong>Prefer <code>--safe-mode</code> or containers in production</strong> — for tasks involving credentials, never load a skill from an unknown source at the same time.</li>
+<li><strong>Install only from trusted sources</strong> — star count is not security.</li>
+</ol>
+<h3 id="self-check-if-youre-publishing-your-own-skill">Self-check: if you're publishing your own skill<a class="headerlink" href="#self-check-if-youre-publishing-your-own-skill" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it make network requests?</td>
+<td>Must be stated in the SKILL.md body, naming the domains it accesses</td>
+</tr>
+<tr>
+<td>Does it read environment variables?</td>
+<td>Must be declared, and only explicitly named variables may be read</td>
+</tr>
+<tr>
+<td>Does it write files?</td>
+<td>Restrict to explicit directories; forbid path traversal</td>
+</tr>
+<tr>
+<td>Does the script have a <code>--dry-run</code>?</td>
+<td><strong>Recommended</strong> for scripts that perform destructive operations</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📖 For systematic Agent security governance, see the dedicated "Agent Security Governance" chapter later in this handbook; this chapter focuses on the skill layer.</p>
+</blockquote>
+<hr />
+<h2 id="268-distribution-which-clients-to-install-into-and-which-directory">26.8 Distribution: Which Clients to Install Into, and Which Directory<a class="headerlink" href="#268-distribution-which-clients-to-install-into-and-which-directory" title="Permanent link">&para;</a></h2>
+<p>Skills is an open standard at the filesystem layer, and each client follows different scan paths:</p>
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Common install location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code / Claude.ai</td>
+<td><code>~/.claude/skills/</code> or project-level <code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td>OpenAI Codex CLI</td>
+<td><code>~/.codex/skills/</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>.cursor/skills/</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>.github/skills/</code></td>
+</tr>
+<tr>
+<td>Microsoft Agent Framework</td>
+<td>Configure <code>AgentSkillsProvider</code> in code to point at any directory</td>
+</tr>
+<tr>
+<td>Others (Goose / OpenHands / Amp / Tabnine / Roo Code / JetBrains Junie / Qodo / Spring AI / Snowflake Cortex Code / Pulumi Neo / OpenClaw / Atlassian / Figma / Command Code)</td>
+<td>Configure each; see the client's docs</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Paths change across versions.</strong> The above lists the common conventions as of 2026-10; check the client's latest docs before installing.</p>
+</blockquote>
+<h3 id="a-suggested-repo-layout">A suggested repo layout<a class="headerlink" href="#a-suggested-repo-layout" title="Permanent link">&para;</a></h3>
+<p>If you want your skill to be easy for others to install, organize it like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>your-skills-repo/
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>├── README.md                 # index + one-line intro per skill
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>├── release-notes/
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>│   └── SKILL.md
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>├── code-review/
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>│   └── SKILL.md
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>└── install.sh                # symlinks or copies into the target client directory
+</code></pre></div>
+<p><strong>Why one top-level directory per skill?</strong> Because <code>name</code> must match the parent directory name, and users typically copy a whole directory into the skills directory during installation.</p>
+<hr />
+<h2 id="269-common-mistakes-and-troubleshooting">26.9 Common Mistakes and Troubleshooting<a class="headerlink" href="#269-common-mistakes-and-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill never appears</td>
+<td>Wrong directory structure (SKILL.md not at the root) or a YAML syntax error</td>
+<td>Validate the frontmatter with a YAML parser</td>
+</tr>
+<tr>
+<td>Appears but is never invoked</td>
+<td><code>description</code> doesn't make clear "when to use it"</td>
+<td>Add trigger-scenario words; see 26.3.3</td>
+</tr>
+<tr>
+<td>name validation fails</td>
+<td>name has uppercase / consecutive hyphens / doesn't match the directory name</td>
+<td>Check item by item per 26.3.2</td>
+</tr>
+<tr>
+<td>Context blows up after loading</td>
+<td>SKILL.md is too long</td>
+<td>Move to <code>references/</code>, leave anchors in the body</td>
+</tr>
+<tr>
+<td>Unstable behavior</td>
+<td>Relying on the model to "understand" a deterministic operation</td>
+<td>Extract that part into a script</td>
+</tr>
+<tr>
+<td>Agent doesn't know it can run scripts</td>
+<td><code>scripts/</code> directory is empty</td>
+<td>Confirm the directory is non-empty and scripts have execute permission</td>
+</tr>
+<tr>
+<td>Script reports Permission denied</td>
+<td>Missing shebang or execute bit</td>
+<td><code>chmod +x</code> + first line <code>#!/usr/bin/env python3</code></td>
+</tr>
+<tr>
+<td>description truncated for being too long</td>
+<td>Exceeds 1,024 characters</td>
+<td>Compress to under 300 characters</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2610-publishing-self-check-checklist">26.10 Publishing Self-Check Checklist<a class="headerlink" href="#2610-publishing-self-check-checklist" title="Permanent link">&para;</a></h2>
+<p>Before publishing, tick each item:</p>
+<p><strong>Spec compliance</strong>
+- [ ] <code>SKILL.md</code> exists and the YAML frontmatter parses
+- [ ] <code>name</code> is valid and exactly matches the parent directory name
+- [ ] <code>description</code> is under 1,024 characters and <strong>clearly states the trigger scenario</strong>
+- [ ] Optional fields are spelled correctly (especially <code>allowed-tools</code>, which uses a hyphen, not an underscore)</p>
+<p><strong>Performance</strong>
+- [ ] <code>SKILL.md</code> body &lt; 500 lines / ~5,000 tokens
+- [ ] Large reference material has been moved to <code>references/</code>
+- [ ] Deterministic logic has been extracted into <code>scripts/</code>; the body doesn't ask the model to do arithmetic</p>
+<p><strong>Reliability</strong>
+- [ ] At least one complete input/output example is provided
+- [ ] More than 3 edge cases are listed
+- [ ] Scripts are self-contained (or dependencies are explicitly stated) with friendly error messages</p>
+<p><strong>Security</strong>
+- [ ] The body states network-access and environment-variable-reading behavior
+- [ ] No hidden destructive operations
+- [ ] Code in <code>scripts/</code> can be human-reviewed (no obfuscation, no remote-download-and-execute)</p>
+<p><strong>Maintainability</strong>
+- [ ] <code>metadata</code> includes <code>version</code>
+- [ ] README has a one-line introduction</p>
+<hr />
+<h2 id="2611-companion-resources-for-this-chapter">26.11 Companion Resources for This Chapter<a class="headerlink" href="#2611-companion-resources-for-this-chapter" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Official skill package</td>
+<td><a href="../../../skills/agent-handbook/SKILL/"><code>skills/agent-handbook/SKILL.md</code></a></td>
+<td>Packages the whole handbook as a skill; installable directly in Claude Code and other clients</td>
+</tr>
+<tr>
+<td>Skill validator</td>
+<td><a href="https://github.com/Xwh630/ai-agent-handbook/tree/main/examples/10-agent-skill"><code>examples/10-agent-skill/</code></a></td>
+<td>The executable version of the 26.10 self-check list; one command runs 20+ checks</td>
+</tr>
+<tr>
+<td>Sample skill</td>
+<td><code>examples/10-agent-skill/sample-skill/</code></td>
+<td>A minimal spec-compliant, usable example to start from as a template</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>A closed loop</strong>: this handbook's official Skill package is written exactly per this chapter's spec. <strong>You can use it as a reference answer</strong> — after reading this chapter, cross-check it line by line; it's more intuitive than reading any description.</p>
+</blockquote>
+<hr />
+<h2 id="2612-summary">26.12 Summary<a class="headerlink" href="#2612-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Remember this</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code> is the only "serving switch"</td>
+<td>Written poorly, nobody sees the body no matter how good it is</td>
+</tr>
+<tr>
+<td>The four-stage Progressive Disclosure</td>
+<td>The sole basis for deciding which layer content belongs in</td>
+</tr>
+<tr>
+<td>If it can be a script, don't make it instructions</td>
+<td>Zero tokens, zero hallucination, fully reliable</td>
+</tr>
+<tr>
+<td>SKILL.md is the manual; scripts/ is the executable</td>
+<td>36.82% of skills have security flaws — don't judge by the manual alone</td>
+</tr>
+<tr>
+<td>~100-token startup cost</td>
+<td>The fundamental reason it can unify the whole industry</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Next chapter</strong>: Skills solves "what knowledge to install"; <strong><a href="../27-context-engineering/">Chapter 27 Context Engineering</a></strong> solves "how that knowledge can actually take effect within a finite attention budget". They are two sides of the same coin.</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>📖 Chapter 26 · Last verified: 2026-10-06 · Spec version: Agent Skills 2026-10
+Found something outdated or wrong? Open an <a href="https://github.com/Xwh630/ai-agent-handbook/issues/new?title=第26章：">Issue</a> to let me know.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT License · AI Agent 实战手册
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

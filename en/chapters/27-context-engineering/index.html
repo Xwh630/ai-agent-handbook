@@ -1,0 +1,3143 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="证据驱动的 Agent 可靠性工程手册：八维模型、E0–E4、规则与示例">
+      
+      
+      
+        <link rel="canonical" href="https://xwh630.github.io/ai-agent-handbook/en/chapters/27-context-engineering/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 27: Context Engineering — Making Trade-offs Within Finite Attention - AI Agent 实战手册</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-27-context-engineering-making-trade-offs-within-finite-attention" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="AI Agent 实战手册" class="md-header__button md-logo" aria-label="AI Agent 实战手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Agent 实战手册
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 27: Context Engineering — Making Trade-offs Within Finite Attention
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Xwh630/ai-agent-handbook" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="AI Agent 实战手册" class="md-nav__button md-logo" aria-label="AI Agent 实战手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Agent 实战手册
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Xwh630/ai-agent-handbook" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧭 Agent ROS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧭 Agent ROS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/v2-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 分钟证据体检
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/agent-ros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    契约与 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/25-harness-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章 · 从 Harness 到可靠性契约
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/30-agent-evals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 30 章 · 评测与回归证据
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/v2-product-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    独立产品评审
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/red-team-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    红队评审
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/release-checklist-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    发布清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/content-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内容架构与退休规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🚀 快速开始
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🚀 快速开始
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/00-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章 · 10 分钟跑通第一个 Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · AI Agent 基础概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/02-reaact-from-scratch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 从零手写 ReAct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/99-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧠 决策主线
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧠 决策主线
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/11-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 · MCP 工具连接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/13-collaboration-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 · 多 Agent 协作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/14-memory-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 · 记忆与状态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/15-cost-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 · 成本控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 · 可观测与回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/26-agent-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章 · Agent Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/27-context-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章 · 上下文工程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/29-agent-economy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 29 章 · Agent 经济
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 实现图鉴
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧰 实现图鉴
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/03-langgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/04-crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · CrewAI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/05-autogen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · AutoGen / MAF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/06-llamaindex-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · LlamaIndex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/07-dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 · Dify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/08-openai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 · OpenAI Agents SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/09-claude-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 · Claude Agent SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/10-mastra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 · Mastra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/12-ollama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 · Ollama
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/17-fullstack-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章 · 全栈项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/18-selection-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章 · 选型决策树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/19-agent-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章 · Agent 工具箱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/20-codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章 · Codex CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/21-deepseek-harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章 · DeepSeek Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/22-continue-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章 · Continue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/23-aider-codestory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章 · Aider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/24-trae-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章 · Trae
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../chapters/28-trending-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章 · 项目雷达与评估
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📡 Agent Radar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📡 Agent Radar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    栏目说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 期 · 2026-11-29
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W44/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 期 · 2026-10-30
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 期 · 2026-10-23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W42/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 期 · 2026-10-13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 期 · 2026-10-09
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../radar/2026-W40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 期 · 2026-10-02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/framework-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    框架对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/tool-calling-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具调用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/best-practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最佳实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    维护手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendix/error-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    错误排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendix/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🌐 English
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🌐 English
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../99-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25-harness-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 25
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TRANSLATION_STATUS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#271-how-is-it-different-from-prompt-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.1 How Is It Different from Prompt Engineering?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27.1 How Is It Different from Prompt Engineering?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-it-only-became-a-standalone-discipline-in-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why It Only Became a Standalone Discipline in 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#272-root-cause-context-rot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.2 Root Cause: Context Rot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27.2 Root Cause: Context Rot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-observable-symptoms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three Observable Symptoms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#273-where-do-your-tokens-go-anatomy-of-a-typical-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.3 Where Do Your Tokens Go? Anatomy of a Typical Turn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#274-first-cut-shrink-the-toolset-highest-roi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.4 First Cut: Shrink the Toolset (Highest ROI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27.4 First Cut: Shrink the Toolset (Highest ROI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-real-order-of-magnitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Real Order of Magnitude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-this-happens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#four-practical-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Practical Suggestions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#275-anthropics-three-pronged-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.5 Anthropic's Three-Pronged Approach
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27.5 Anthropic&#39;s Three-Pronged Approach">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2751-compaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.5.1 Compaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2752-structured-note-taking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.5.2 Structured Note-taking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2753-sub-agent-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.5.3 Sub-Agent Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-choose-among-the-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to Choose Among the Three
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#276-six-tactics-you-can-apply-right-away" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.6 Six Tactics You Can Apply Right Away
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#277-measurement-is-your-context-healthy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.7 Measurement: Is Your Context Healthy?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#278-anti-pattern-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.8 Anti-pattern Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#279-a-wild-piece-of-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.9 A Wild Piece of Evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2710-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27.10 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chapter-27-context-engineering-making-trade-offs-within-finite-attention">Chapter 27: Context Engineering — Making Trade-offs Within Finite Attention<a class="headerlink" href="#chapter-27-context-engineering-making-trade-offs-within-finite-attention" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>In 2026, the most expensive lesson in the agent space is this: <strong>no matter how strong the model is, if the context you feed it is wrong, it's all wasted.</strong></p>
+<p>The definition from Anthropic's Applied AI team is widely quoted: <strong>Context Engineering is the art and science of finding the minimal set of high-signal tokens under a finite attention budget to maximize expected behavior.</strong></p>
+<p>This chapter answers three questions: why context fails, where your tokens actually go, and how to get hands-on and cut these three budgets down.</p>
+</blockquote>
+<hr />
+<h2 id="271-how-is-it-different-from-prompt-engineering">27.1 How Is It Different from Prompt Engineering?<a class="headerlink" href="#271-how-is-it-different-from-prompt-engineering" title="Permanent link">&para;</a></h2>
+<p>A one-line distinction:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Prompt Engineering</th>
+<th>Context Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus</td>
+<td><strong>How to say it</strong></td>
+<td><strong>What to show it</strong></td>
+</tr>
+<tr>
+<td>Typical action</td>
+<td>Tweak wording, add few-shot examples, adjust tone</td>
+<td>Filter information, compress history, trim the toolset</td>
+</tr>
+<tr>
+<td>When it acts</td>
+<td>A single call</td>
+<td>Across the agent's entire lifecycle</td>
+</tr>
+<tr>
+<td>Failure mode</td>
+<td>The model misreads the intent</td>
+<td>The model never "saw" the key information</td>
+</tr>
+<tr>
+<td>Analogy</td>
+<td>Polishing a single question</td>
+<td><strong>Deciding who gets into the meeting room</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🏛️ <strong>An analogy</strong>: Prompt Engineering is polishing the speech you deliver in a meeting; Context Engineering is deciding <strong>which ten people sit in the room and which documents sit on the table</strong>.</p>
+<p>No matter how polished the speech, if the key decision-maker isn't in the room and the table is piled with three hundred irrelevant printouts, the meeting won't produce results.</p>
+</blockquote>
+<h3 id="why-it-only-became-a-standalone-discipline-in-2026">Why It Only Became a Standalone Discipline in 2026<a class="headerlink" href="#why-it-only-became-a-standalone-discipline-in-2026" title="Permanent link">&para;</a></h3>
+<p>Three conditions matured at the same time:</p>
+<ol>
+<li><strong>The context window is no longer the bottleneck</strong> — from 4K to 200K and even 1M, there's now room to fit things</li>
+<li><strong>But the model can't "read it all"</strong> — a bigger window doesn't mean stronger attention; in long contexts the model's recall of information in the middle drops significantly</li>
+<li><strong>And every turn costs money</strong> — an agent is a multi-turn loop, and the context budget is <strong>compounded on every turn</strong></li>
+</ol>
+<blockquote>
+<p>⚠️ This is why treating "a longer context" as the solution is wrong. <strong>Context is not a warehouse; it's attention.</strong></p>
+</blockquote>
+<hr />
+<h2 id="272-root-cause-context-rot">27.2 Root Cause: Context Rot<a class="headerlink" href="#272-root-cause-context-rot" title="Permanent link">&para;</a></h2>
+<h3 id="mechanism">Mechanism<a class="headerlink" href="#mechanism" title="Permanent link">&para;</a></h3>
+<p>The core of the Transformer is the attention mechanism, whose computational complexity is <strong>O(n²)</strong> — an association must be established between every pair of tokens in the sequence.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Context length    Pairwise relations attention can build
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>─────────────────────────────────────────────────
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   1,000  →   ~1,000,000 pairs
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  10,000  →  ~100,000,000 pairs
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a> 100,000  →  ~10,000,000,000 pairs
+</code></pre></div>
+<p><strong>The longer the context, the thinner the same "total attention" gets spread.</strong> Each token receives less attention, and the model's ability to capture information is diluted — that's <strong>Context Rot</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>┌────────────────────────────────────────────────────────┐
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│                                                        │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│  Information density  ▲                                │
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│            │  ███                                      │
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│            │  ███                                      │
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│            │  ███        ▓▓▓                           │
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│            │  ███        ▓▓▓        ░░░                │
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│            │  ███        ▓▓▓        ░░░      ···       │
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>│            └──────────────────────────────────────────▶│
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>│               2K        20K        100K     context length │
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>│                                                        │
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>│   Each new piece of information brings diminishing     │
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>│   marginal returns, while the carrying cost of each    │
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>│   old piece keeps accumulating.                        │
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>└────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="three-observable-symptoms">Three Observable Symptoms<a class="headerlink" href="#three-observable-symptoms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What it looks like</th>
+<th>Often misdiagnosed as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Middle lost</strong></td>
+<td>Details in the middle of a long document get ignored</td>
+<td>"The model's comprehension isn't good enough"</td>
+</tr>
+<tr>
+<td><strong>Instruction drift</strong></td>
+<td>The further in, the more it deviates from the original constraints</td>
+<td>"The system prompt is badly written"</td>
+</tr>
+<tr>
+<td><strong>Runaway cost</strong></td>
+<td>The same task gets more expensive the longer it runs</td>
+<td>"This model is too expensive"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="273-where-do-your-tokens-go-anatomy-of-a-typical-turn">27.3 Where Do Your Tokens Go? Anatomy of a Typical Turn<a class="headerlink" href="#273-where-do-your-tokens-go-anatomy-of-a-typical-turn" title="Permanent link">&para;</a></h2>
+<p>This is the most striking table in the chapter. The composition of input tokens in a typical agent turn:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation history + history tool outputs</td>
+<td><strong>46%</strong></td>
+</tr>
+<tr>
+<td>Retrieved documents</td>
+<td><strong>24%</strong></td>
+</tr>
+<tr>
+<td>Tool definitions / Schema</td>
+<td><strong>18%</strong></td>
+</tr>
+<tr>
+<td>System prompt</td>
+<td>9%</td>
+</tr>
+<tr>
+<td><strong>The question the user actually asked</strong></td>
+<td><strong>3%</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>┌─────────────────────────────────────────────────────────────┐
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>│ ████████████████████████████  46%  conversation history &amp; tool outputs │
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│ ███████████████              24%  retrieved documents       │
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│ ███████████                  18%  tool definitions          │
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>│ █████                         9%  system prompt             │
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│ ██                            3%  ← the user's actual question │
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>└─────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p><strong>Two conclusions:</strong></p>
+<ol>
+<li><strong>The question the user actually cares about is only 3%.</strong> The other 97% is "the background paid for so that the model can answer that 3%."</li>
+<li><strong>History output is the single largest expense (46%)</strong>, and it's <strong>cumulative</strong> — at turn 100, you're paying for all the redundancy of turns 1 through 99.</li>
+</ol>
+<blockquote>
+<p>💡 <strong>The first step in optimizing context isn't "write it better" — it's "throw more away."</strong></p>
+</blockquote>
+<hr />
+<h2 id="274-first-cut-shrink-the-toolset-highest-roi">27.4 First Cut: Shrink the Toolset (Highest ROI)<a class="headerlink" href="#274-first-cut-shrink-the-toolset-highest-roi" title="Permanent link">&para;</a></h2>
+<p>If your agent could do only one thing to optimize context, <strong>cut the toolset</strong>.</p>
+<h3 id="a-real-order-of-magnitude">A Real Order of Magnitude<a class="headerlink" href="#a-real-order-of-magnitude" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool count</td>
+<td>46</td>
+<td>15 (relevant ones)</td>
+<td>−67%</td>
+</tr>
+<tr>
+<td>Tool definition tokens</td>
+<td>~6,900</td>
+<td>~2,250</td>
+<td><strong>−67%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Key point: <strong>this cost isn't one-time; it's paid every single turn.</strong></p>
+<h3 id="why-this-happens">Why This Happens<a class="headerlink" href="#why-this-happens" title="Permanent link">&para;</a></h3>
+<p>Tool definitions (JSON Schema + description) must be sent in full in every request, otherwise the model doesn't know these tools exist. A tool's schema averages 100–200 tokens, so 46 tools means several thousand tokens of permanent overhead.</p>
+<p>Worse still, <strong>too many tools make the model choose wrong</strong> — the more options there are, the more easily semantically similar tools get confused.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>46 tools                            15 tools
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>┌────────────────────┐            ┌────────────────────┐
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>│ search_files       │            │ search_files       │
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>│ search_web         │            │ read_file          │
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>│ search_code        │  ← confusion│ edit_file         │
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>│ search_docs        │            │ run_command        │
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>│ grep_files         │            └────────────────────┘
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>│ find_in_files      │              clear responsibilities,
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>│ locate_symbol      │              clear choices
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>│ ... 39 more        │              save ~4,650 tokens/turn
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>└────────────────────┘
+</code></pre></div>
+<h3 id="four-practical-suggestions">Four Practical Suggestions<a class="headerlink" href="#four-practical-suggestions" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Load tools dynamically by task</strong> — don't register all tools at once; group them by task type</li>
+<li><strong>Merge semantically overlapping tools</strong> — <code>search_files</code> / <code>grep_files</code> / <code>find_in_files</code> are often three descriptions of the same thing</li>
+<li><strong>Keep descriptions short but exclusive</strong> — stating "when not to use it" is more effective than repeating what it does</li>
+<li><strong>Prefer skills over tools to carry variety</strong> — this is exactly the value of <strong>Chapter 26</strong> Skills: keep N domains of knowledge resident at ~100 tokens each, instead of N tool definitions resident</li>
+</ol>
+<blockquote>
+<p>🔗 <strong>This is the chapter's connection point to the previous one</strong>: Skills' progressive disclosure is essentially a context engineering technique — replacing the burden of 46 resident tools with 15 tools plus a few 100-token catalog entries.</p>
+</blockquote>
+<hr />
+<h2 id="275-anthropics-three-pronged-approach">27.5 Anthropic's Three-Pronged Approach<a class="headerlink" href="#275-anthropics-three-pronged-approach" title="Permanent link">&para;</a></h2>
+<p>For long tasks (spanning dozens of turns and hundreds of thousands of tokens), the official recommendation is three techniques:</p>
+<h3 id="2751-compaction">27.5.1 Compaction<a class="headerlink" href="#2751-compaction" title="Permanent link">&para;</a></h3>
+<p><strong>How</strong>: As the context window approaches its limit, have the model summarize the history once and replace the original history with the summary.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Before: [turn1 raw][turn2 raw]...[turn50 raw]           ← 100% context
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>                    ↓ summarize
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>After:  [decision summary][turn49][turn50]              ← 15% context
+</code></pre></div>
+<p><strong>The three kinds of information you must preserve when summarizing</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Keep</th>
+<th>Discard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture decisions and their rationale</td>
+<td>Duplicate tool call outputs</td>
+</tr>
+<tr>
+<td>Unresolved bugs</td>
+<td>Abandoned attempts and dead ends</td>
+</tr>
+<tr>
+<td>Key implementation details (interface signatures, config items)</td>
+<td>Large chunks of raw file content (re-read when needed)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>The most common mistake</strong>: treating "summarize as completely as possible" as the goal. The goal of compaction is <strong>to preserve the information needed for follow-up actions</strong>, not to write meeting minutes.</p>
+</blockquote>
+<h3 id="2752-structured-note-taking">27.5.2 Structured Note-taking<a class="headerlink" href="#2752-structured-note-taking" title="Permanent link">&para;</a></h3>
+<p><strong>How</strong>: Have the agent write key state to persistent storage <strong>outside</strong> the context (files, databases), and read it back when needed.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>In-context                         Out-of-context (persistent)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>┌─────────────────┐              ┌──────────────────────┐
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>│ Current turn    │    write →   │ notes/task-state.md  │
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>│ conversation    │    ← read    │ notes/decisions.md   │
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>│                 │              │ notes/progress.json  │
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>└─────────────────┘              └──────────────────────┘
+</code></pre></div>
+<p><strong>Why it goes further than Compaction</strong>: Compaction is <strong>lossy and limited in how often you can do it</strong> (each summary loses a bit more information), while notes are <strong>lossless and survive session resets</strong>.</p>
+<p><strong>Typical usage</strong>: give the agent a fixed note-file path and require it, in the system prompt, to "update progress after every milestone."</p>
+<h3 id="2753-sub-agent-architecture">27.5.3 Sub-Agent Architecture<a class="headerlink" href="#2753-sub-agent-architecture" title="Permanent link">&para;</a></h3>
+<p><strong>How</strong>: Let sub-agents dig deep in a <strong>clean context</strong>, returning only a 1,000–2,000-token condensed summary to the main agent.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Main Agent (keeps its context lean)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    ├── Sub-agent A: reads 50 files    → returns a 1.5K-token conclusion
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    ├── Sub-agent B: runs 100 searches → returns a 1.5K-token conclusion
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    └── Sub-agent C: debugs one module → returns a 1.5K-token conclusion
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Main agent's context growth: 4.5K tokens
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>If done alone, context growth: possibly 200K+ tokens and it wouldn't fit
+</code></pre></div>
+<p><strong>Official data</strong>: Anthropic reports that its multi-agent research system scored <strong>90.2% higher</strong> than a single-agent Opus 4 on research benchmarks.</p>
+<blockquote>
+<p>💡 <strong>Why it isn't just "more hands, more power"</strong>: the real gain is <strong>context isolation</strong>. Each sub-agent can fill its own window with high-signal information without being polluted by the noise of other tasks.</p>
+</blockquote>
+<h3 id="how-to-choose-among-the-three">How to Choose Among the Three<a class="headerlink" href="#how-to-choose-among-the-three" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>First choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A single task spanning many turns</td>
+<td>Compaction</td>
+<td>Simple and direct, no architecture changes needed</td>
+</tr>
+<tr>
+<td>Needs to continue across sessions</td>
+<td>Structured Note-taking</td>
+<td>Notes survive context resets</td>
+</tr>
+<tr>
+<td>Parallelizable tasks, broad exploration</td>
+<td>Sub-Agent</td>
+<td>Context isolation, biggest gain</td>
+</tr>
+<tr>
+<td>Long-running in production</td>
+<td><strong>All three combined</strong></td>
+<td>They solve problems at different layers</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="276-six-tactics-you-can-apply-right-away">27.6 Six Tactics You Can Apply Right Away<a class="headerlink" href="#276-six-tactics-you-can-apply-right-away" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th>What to do</th>
+<th>Where it saves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① Toolset convergence</strong></td>
+<td>46 → 15 relevant tools</td>
+<td>−67% tool definitions per turn</td>
+</tr>
+<tr>
+<td><strong>② Output trimming</strong></td>
+<td>Truncate / filter fields before tools return</td>
+<td>History output (that 46% block)</td>
+</tr>
+<tr>
+<td><strong>③ References instead of inlining</strong></td>
+<td>Write long content to files, keep only the path in context</td>
+<td>Avoid repeatedly carrying the same content</td>
+</tr>
+<tr>
+<td><strong>④ Layered retrieval</strong></td>
+<td>Read the directory/index first, then the full text only on a hit</td>
+<td>Retrieved documents (that 24% block)</td>
+</tr>
+<tr>
+<td><strong>⑤ Structured notes</strong></td>
+<td>Persist key state to disk, read back on demand</td>
+<td>Cross-session accumulation</td>
+</tr>
+<tr>
+<td><strong>⑥ Periodic compaction</strong></td>
+<td>Summarize at a threshold, keep decisions and open items</td>
+<td>Long-tail redundancy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Suggested priority</strong>: ① → ② → ④ → ⑥ → ③ → ⑤
+(The top-left has the highest ROI: toolset convergence requires almost no code changes.)</p>
+<hr />
+<h2 id="277-measurement-is-your-context-healthy">27.7 Measurement: Is Your Context Healthy?<a class="headerlink" href="#277-measurement-is-your-context-healthy" title="Permanent link">&para;</a></h2>
+<p>Don't go by feel. Collect these four metrics on an ongoing basis:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Healthy threshold</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input tokens per turn</strong></td>
+<td>Depends on the task, but needs an upper-bound budget</td>
+<td>A sudden spike means something is leaking</td>
+</tr>
+<tr>
+<td><strong>User question share</strong></td>
+<td>The lower, the more dangerous</td>
+<td>Reference 3%; below 1% means too much information</td>
+</tr>
+<tr>
+<td><strong>Tool definition share</strong></td>
+<td>&lt; 20%</td>
+<td>Above that, it's time to cut tools</td>
+</tr>
+<tr>
+<td><strong>Context growth rate / turn</strong></td>
+<td>Should be far below tokens per turn</td>
+<td>Close to 1.0 means there's almost no recycling mechanism</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A 5-minute health check</strong>: run a typical task, dump the complete input of the last turn, and tally the share of each segment. The first time you do this, you'll usually find one segment taking an unexpectedly large proportion.</p>
+<hr />
+<h2 id="278-anti-pattern-checklist">27.8 Anti-pattern Checklist<a class="headerlink" href="#278-anti-pattern-checklist" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>❌ Anti-pattern</th>
+<th>Why it's wrong</th>
+<th>✅ Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Longer context is better, stuff it all in"</td>
+<td>Context Rot — middle information gets ignored</td>
+<td>Layered, on-demand loading</td>
+</tr>
+<tr>
+<td>Register all tools at once</td>
+<td>Pays 6,900 tokens every turn and picks tools wrong</td>
+<td>Load dynamically by task, keep it to 15</td>
+</tr>
+<tr>
+<td>Re-feed complete raw output</td>
+<td>One big output pollutes every later turn</td>
+<td>Output trimming — return only necessary fields</td>
+</tr>
+<tr>
+<td>Append history forever, refuse to let go</td>
+<td>Cost compounds every turn, blows up eventually</td>
+<td>Compact at a threshold</td>
+</tr>
+<tr>
+<td>Use context as a database</td>
+<td>Lost on restart, and eats the budget</td>
+<td>Notes / files / real storage</td>
+</tr>
+<tr>
+<td>"Keep every detail" when compacting</td>
+<td>That's not compaction</td>
+<td>Keep only decisions, open items, key interfaces</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="279-a-wild-piece-of-evidence">27.9 A Wild Piece of Evidence<a class="headerlink" href="#279-a-wild-piece-of-evidence" title="Permanent link">&para;</a></h2>
+<p>There's a project on GitHub called <strong><code>caveman</code></strong>, 109K stars, gaining 505 a day.</p>
+<p>What it does is absurdly simple: <strong>rewrite prompts into "caveman speak" to compress tokens</strong> (<code>Please analyze</code> → <code>Me look</code>), achieving a 65% compression rate.</p>
+<blockquote>
+<p><strong>When a joke project can earn a hundred thousand stars, you know how much token cost already hurts.</strong></p>
+</blockquote>
+<p>Context Engineering became a standalone discipline in 2026 not because academia suddenly got interested — but because <strong>the bill got too expensive</strong>.</p>
+<p>There's another, more "serious" piece of evidence: <a href="https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools">x1xhlol/system-prompts-and-models-of-ai-tools</a> (144.1K ⭐) collects the <strong>real system prompts</strong> of products like Cursor, Devin, Claude Code, and CodeBuddy, with 34,000 forks. Reading through them one by one, you'll find that a large chunk of these battle-tested prompts is doing exactly what this chapter is about — <strong>managing attention</strong>: declaring tool format constraints, injection order, giving-up phrases, and forbidden behaviors. After reading them, looking back at this chapter's six tactics gives you the reassuring feeling that "great minds think alike." For a more systematic guide, see <a href="../../../chapters/28-trending-2026/">Chapter 28</a>.</p>
+<hr />
+<h2 id="2710-summary">27.10 Summary<a class="headerlink" href="#2710-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Remember this</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context is not a warehouse, it's attention</td>
+<td>The n² attention mechanism means fitting more ≠ seeing clearly</td>
+</tr>
+<tr>
+<td>The user's question is only 3%</td>
+<td>Context Engineering's goal is to cut the redundancy in the remaining 97%</td>
+</tr>
+<tr>
+<td>Cut the toolset first</td>
+<td>Highest ROI — one saving repeated every turn</td>
+</tr>
+<tr>
+<td>Compaction keeps decisions, notes survive sessions, Sub-Agent isolates</td>
+<td>The three solve different layers; combine them in production</td>
+</tr>
+<tr>
+<td>Measure, then optimize</td>
+<td>Keep the four metrics running, don't go by feel</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Back to the big picture</strong>: <a href="../25-harness-engineering/">Chapter 25 Harness Engineering</a> gave you the five pillars of an agent; <strong>Chapter 26 Skills</strong> solves "what knowledge to load"; <strong>this chapter</strong> solves "how that knowledge actually takes effect within finite attention."</p>
+<p>The complete form of the three combined is what a production-grade agent looks like in 2026.</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>📖 Chapter 27 · Last verified: 2026-10-06
+Found something outdated or wrong? Open an <a href="https://github.com/Xwh630/ai-agent-handbook/issues/new?title=第27章：">Issue</a> to let me know.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT License · AI Agent 实战手册
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
