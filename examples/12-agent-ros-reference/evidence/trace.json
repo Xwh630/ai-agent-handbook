@@ -1,0 +1,77 @@
+{
+  "events": [
+    {
+      "action": "step",
+      "cost_micros": 750,
+      "detail": {},
+      "seq": 1,
+      "status": "completed",
+      "step": "plan",
+      "tokens": 30
+    },
+    {
+      "action": "retry",
+      "cost_micros": 250,
+      "detail": {
+        "attempt": 1,
+        "error": "injected transient failure"
+      },
+      "seq": 2,
+      "status": "retry",
+      "step": "fetch_docs",
+      "tokens": 10
+    },
+    {
+      "action": "step",
+      "cost_micros": 1250,
+      "detail": {},
+      "seq": 3,
+      "status": "completed",
+      "step": "fetch_docs",
+      "tokens": 50
+    },
+    {
+      "action": "step",
+      "cost_micros": 1000,
+      "detail": {},
+      "seq": 4,
+      "status": "completed",
+      "step": "build_context",
+      "tokens": 40
+    },
+    {
+      "action": "step",
+      "cost_micros": 1750,
+      "detail": {},
+      "seq": 5,
+      "status": "completed",
+      "step": "write_report",
+      "tokens": 70
+    },
+    {
+      "action": "step",
+      "cost_micros": 500,
+      "detail": {},
+      "seq": 6,
+      "status": "completed",
+      "step": "deliver",
+      "tokens": 20
+    },
+    {
+      "action": "step",
+      "cost_micros": 250,
+      "detail": {},
+      "seq": 7,
+      "status": "completed",
+      "step": "finalize",
+      "tokens": 10
+    }
+  ],
+  "run_id": "ref-run-001",
+  "schema": "agent-ros.trace.v1",
+  "totals": {
+    "cost_micros": 5750,
+    "event_count": 7,
+    "tokens": 230
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "budget_exceeded": 1,
+  "classifier": {
+    "budget": "stop_before_spend",
+    "permanent": "escalate_to_human",
+    "transient": "retry_with_cap"
+  },
+  "escalations": 1,
+  "main_run": {
+    "escalation": null,
+    "retries": 1,
+    "status": "completed"
+  },
+  "max_retries": 2,
+  "permanent_failures": 1,
+  "retries": 1,
+  "schema": "agent-ros.recovery.v1",
+  "source": "main run + offline evaluation suite",
+  "transient_recovered": true
+}

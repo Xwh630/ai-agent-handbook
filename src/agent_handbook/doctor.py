@@ -5,8 +5,12 @@
 对应的那一节，缺什么补什么。
 """
 
+import os
 import re
+import stat
 from pathlib import Path
+
+MAX_FILE_BYTES = 1024 * 1024
 
 # 五个支柱 → (显示名, 检测模式, 缺失时该看的手册小节)
 PILLARS = [
@@ -59,14 +63,69 @@ _SKIP_DIRS = {
 }
 
 
+def _relative(root: Path, path: Path) -> str:
+    try:
+        return path.relative_to(root).as_posix()
+    except ValueError:
+        return path.name
+
+
+def _finding(root: Path, path: Path, code: str, detail: str):
+    return {"path": _relative(root, path), "reason_code": code, "detail": detail}
+
+
 def _iter_python_files(root: Path):
-    for p in sorted(root.rglob("*.py")):
-        if any(part in _SKIP_DIRS for part in p.parts):
-            continue
-        # 生成物 / 测试固定装置也跳过
-        if p.name.startswith("test_") or p.name == "conftest.py":
-            continue
-        yield p
+    """Yield safe Python files plus deterministic scan findings.
+
+    The legacy doctor command still accepts arbitrary repositories. It must not
+    follow links, open special files, or load unbounded files into memory.
+    """
+    files = []
+    findings = []
+    for current, dirnames, filenames in os.walk(str(root), followlinks=False):
+        current_path = Path(current)
+        kept = []
+        for name in sorted(dirnames):
+            child = current_path / name
+            if child.is_symlink():
+                findings.append(_finding(root, child, "SYMLINK", "directory symlink is not followed"))
+                continue
+            if name in _SKIP_DIRS:
+                continue
+            kept.append(name)
+        dirnames[:] = kept
+
+        for name in sorted(filenames):
+            if not name.endswith(".py"):
+                continue
+            if name.startswith("test_") or name == "conftest.py":
+                continue
+            path = current_path / name
+            if path.is_symlink():
+                findings.append(_finding(root, path, "SYMLINK", "file symlink is not read"))
+                continue
+            try:
+                info = os.stat(path, follow_symlinks=False)
+            except OSError as exc:
+                findings.append(_finding(root, path, "UNREADABLE", str(exc)))
+                continue
+            if not stat.S_ISREG(info.st_mode):
+                findings.append(_finding(root, path, "SPECIAL_FILE", "not a regular file"))
+                continue
+            if info.st_size > MAX_FILE_BYTES:
+                findings.append(
+                    _finding(
+                        root,
+                        path,
+                        "OVERSIZED",
+                        "file is {} bytes; limit is {}".format(info.st_size, MAX_FILE_BYTES),
+                    )
+                )
+                continue
+            files.append(path)
+    return sorted(files), sorted(
+        findings, key=lambda item: (item["path"], item["reason_code"], item["detail"])
+    )
 
 
 def _code_lines(lines):
@@ -80,6 +139,15 @@ def _code_lines(lines):
     for i, raw in enumerate(lines, 1):
         s = raw.strip()
         if s.startswith("#"):
+            continue
+        if any(s.startswith(mark) and s.count(mark) >= 2 for mark in ('"""', "'''")):
+            continue
+        # Ignore simple string constants such as prompt labels; they are not an
+        # executable implementation trace.
+        if re.match(
+            r"^[A-Za-z_][A-Za-z0-9_]*\s*=\s*[rRuUbBfF]{0,2}(['\"]).*\1\s*$",
+            s,
+        ):
             continue
         if block_mark is None:
             for mark in ('"""', "'''"):
@@ -119,7 +187,7 @@ def _scan(pillar_patterns, files):
 
 def scan_project(root: Path):
     """返回体检结果 dict。"""
-    files = list(_iter_python_files(root))
+    files, findings = _iter_python_files(root)
     results = []
 
     for name, patterns, chapter_ref in PILLARS:
@@ -165,6 +233,7 @@ def scan_project(root: Path):
         "grade": grade,
         "verdict": verdict,
         "weakest": weakest,
+        "findings": findings,
     }
 
 

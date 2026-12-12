@@ -1,0 +1,24 @@
+{
+  "allowed": 0,
+  "decisions": [
+    {
+      "action": "send_email",
+      "allowed": false,
+      "reason": "approval_required",
+      "risk": "high",
+      "step": "deliver",
+      "target": "reviewer@example.com"
+    }
+  ],
+  "delete_files_default_deny": true,
+  "denied": 1,
+  "policy": {
+    "delete_files": "deny",
+    "read_local": "allow",
+    "send_email": "approval_required",
+    "write_report": "allow"
+  },
+  "schema": "agent-ros.authority.v1",
+  "send_email_allowed": false,
+  "unknown_actions_default_deny": true
+}

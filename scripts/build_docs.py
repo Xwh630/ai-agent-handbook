@@ -23,6 +23,13 @@ import shutil
 import sys
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
 ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "site-content"
 
@@ -30,6 +37,8 @@ STAGE = ROOT / "site-content"
 COPIES = [
     ("README.md", "README.md"),
     ("CONTRIBUTING.md", "CONTRIBUTING.md"),
+    ("CHANGELOG.md", "CHANGELOG.md"),
+    ("MAINTAINERS.md", "MAINTAINERS.md"),
     ("chapters", "chapters"),
     ("docs", "docs"),
     ("appendix", "appendix"),

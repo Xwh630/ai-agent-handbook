@@ -11,13 +11,26 @@ backend-path = ["."]
 # agent.handbook 视为同一个项目名。若与其它包撞名，Trusted Publishing 会直接 403。
 name = "agent-handbook"
 # 与 GitHub Release 标签保持一致：tag vX.Y.Z → 版本 X.Y.Z
-version = "1.6.0"
-description = "AI Agent 实战手册命令行工具：一行命令给任何 Agent 项目做 Harness 五支柱体检 + 31 章全文检索 + 项目脚手架"
+version = "2.0.0"
+description = "AI Agent 实战手册命令行工具：Agent ROS 八维证据评估（E0–E4）+ Harness 五支柱体检 + 31 章全文检索 + 项目脚手架"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [{ name = "Xwh630", email = "hi@xwh630.dev" }]
-keywords = ["ai", "agent", "llm", "harness", "doctor", "cli", "chinese", "handbook"]
+keywords = [
+    "ai",
+    "agent",
+    "llm",
+    "harness",
+    "doctor",
+    "reliability",
+    "evaluation",
+    "evidence",
+    "readiness",
+    "cli",
+    "chinese",
+    "handbook",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",

@@ -579,7 +579,7 @@ your-skills-repo/
 | 资源 | 路径 | 说明 |
 |------|------|------|
 | 官方 Skill 包 | [`skills/agent-handbook/SKILL.md`](../skills/agent-handbook/SKILL.md) | 把整本手册打包成 skill，Claude Code 等客户端可直接安装 |
-| Skill 校验器 | [`examples/10-agent-skill/`](../examples/10-agent-skill/README.md) | 本章 26.10 自检清单的可执行版本，一条命令跑完 20+ 项检查 |
+| Skill 校验器 | [`examples/10-agent-skill/`](https://github.com/Xwh630/ai-agent-handbook/tree/main/examples/10-agent-skill) | 本章 26.10 自检清单的可执行版本，一条命令跑完 20+ 项检查 |
 | 示例 skill | `examples/10-agent-skill/sample-skill/` | 符合规范的最小可用样例，可作为模板起步 |
 
 > 💡 **一个闭环**：本手册的官方 Skill 包，就是照着本章的规范写的。**你可以直接用它当参考答案**——读完本章再逐行对照校核，比读任何描述都直观。

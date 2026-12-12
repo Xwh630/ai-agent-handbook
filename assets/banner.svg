@@ -1,75 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">AI Agent 实战手册 v2</title>
+  <desc id="desc">从框架教程升级为八维 Agent 可靠性契约与 E0 到 E4 证据阶梯。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1e3a"/>
-      <stop offset="55%" stop-color="#10294f"/>
-      <stop offset="100%" stop-color="#1a3a6b"/>
+      <stop offset="0" stop-color="#061718"/>
+      <stop offset="0.52" stop-color="#0a2425"/>
+      <stop offset="1" stop-color="#102f2c"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#fb923c"/>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#55e6c1"/>
+      <stop offset="1" stop-color="#f6b84a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.095"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.035"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0" stop-color="#55e6c1" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#55e6c1" stop-opacity="0"/>
     </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#9bead7" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
   </defs>
 
-  <rect width="1280" height="480" fill="url(#bg)"/>
-  <circle cx="320" cy="240" r="200" fill="url(#glow)"/>
+  <rect width="1280" height="480" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="480" rx="18" fill="url(#grid)"/>
+  <circle cx="1010" cy="170" r="260" fill="url(#glow)"/>
+  <circle cx="195" cy="425" r="150" fill="#f6b84a" opacity="0.055" filter="url(#soft)"/>
 
-  <!-- network lines -->
-  <g stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.5">
-    <line x1="120" y1="90" x2="320" y2="240"/>
-    <line x1="520" y1="70" x2="320" y2="240"/>
-    <line x1="560" y1="380" x2="320" y2="240"/>
-    <line x1="100" y1="390" x2="320" y2="240"/>
-    <line x1="320" y1="40" x2="320" y2="240"/>
-    <line x1="120" y1="90" x2="320" y2="40"/>
-    <line x1="520" y1="70" x2="560" y2="380"/>
-  </g>
-  <g fill="#38bdf8">
-    <circle cx="120" cy="90" r="6" fill-opacity="0.8"/>
-    <circle cx="520" cy="70" r="6" fill-opacity="0.8"/>
-    <circle cx="560" cy="380" r="6" fill-opacity="0.8"/>
-    <circle cx="100" cy="390" r="6" fill-opacity="0.8"/>
-    <circle cx="320" cy="40" r="6" fill-opacity="0.8"/>
+  <g fill="none" stroke="#55e6c1" stroke-opacity="0.12">
+    <path d="M-30 390C220 300 300 135 540 104S900 210 1320 76"/>
+    <path d="M-50 438C230 350 390 230 620 255S980 386 1320 230"/>
   </g>
 
-  <!-- central robot head -->
-  <g transform="translate(320,240)">
-    <rect x="-70" y="-60" width="140" height="120" rx="28" fill="#0d2444" stroke="#38bdf8" stroke-width="3"/>
-    <line x1="0" y1="-60" x2="0" y2="-88" stroke="#38bdf8" stroke-width="3"/>
-    <circle cx="0" cy="-96" r="9" fill="#fb923c"/>
-    <circle cx="-32" cy="-16" r="13" fill="#38bdf8"/>
-    <circle cx="32" cy="-16" r="13" fill="#38bdf8"/>
-    <circle cx="-32" cy="-16" r="5" fill="#0b1e3a"/>
-    <circle cx="32" cy="-16" r="5" fill="#0b1e3a"/>
-    <rect x="-30" y="18" width="60" height="10" rx="5" fill="#fb923c"/>
-    <rect x="-86" y="-24" width="16" height="40" rx="8" fill="#38bdf8"/>
-    <rect x="70" y="-24" width="16" height="40" rx="8" fill="#38bdf8"/>
-  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="66" y="74" fill="#80f0d4" font-size="17" font-weight="700" letter-spacing="4">AGENT ROS · V2.0</text>
+    <text x="66" y="168" fill="#f5fbf9" font-size="64" font-weight="800" letter-spacing="-2">AI Agent 实战手册</text>
+    <text x="68" y="221" fill="#c7ded8" font-size="27" font-weight="500">从“会搭 Agent”到“敢让 Agent 做决定”</text>
+    <rect x="68" y="254" width="66" height="4" rx="2" fill="url(#beam)"/>
+    <text x="68" y="302" fill="#f6b84a" font-size="21" font-weight="700">八维可靠性契约</text>
+    <text x="286" y="302" fill="#8aa9a2" font-size="19">·</text>
+    <text x="310" y="302" fill="#f6b84a" font-size="21" font-weight="700">E0–E4 证据阶梯</text>
+    <text x="535" y="302" fill="#8aa9a2" font-size="19">·</text>
+    <text x="559" y="302" fill="#f6b84a" font-size="21" font-weight="700">CI 证据门禁</text>
 
-  <!-- orbiting tool icons -->
-  <g font-size="34" text-anchor="middle">
-    <text x="120" y="102">📖</text>
-    <text x="520" y="82">🛠️</text>
-    <text x="560" y="394">💬</text>
-    <text x="100" y="404">🚀</text>
-    <text x="320" y="52">🧠</text>
-  </g>
+    <g font-size="16" font-weight="600">
+      <rect x="68" y="344" width="132" height="42" rx="21" fill="#55e6c1" fill-opacity="0.12" stroke="#55e6c1" stroke-opacity="0.45"/>
+      <text x="134" y="371" text-anchor="middle" fill="#9df4df">结果与恢复</text>
+      <rect x="213" y="344" width="148" height="42" rx="21" fill="#f6b84a" fill-opacity="0.10" stroke="#f6b84a" stroke-opacity="0.42"/>
+      <text x="287" y="371" text-anchor="middle" fill="#ffd384">权限与回放</text>
+      <rect x="374" y="344" width="148" height="42" rx="21" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.18"/>
+      <text x="448" y="371" text-anchor="middle" fill="#d9e7e3">评测与经济</text>
+    </g>
 
-  <!-- title -->
-  <text x="700" y="180" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="72" font-weight="800" fill="#ffffff">AI Agent 实战手册</text>
-  <text x="700" y="238" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="30" fill="url(#accent)" font-weight="700">Chinese AI Agent Handbook · 中英双语</text>
-  <text x="700" y="300" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="26" fill="#cbd5e1">从零基础到生产部署 · 10+ 框架 · 31 章 · 可运行示例</text>
+    <rect x="733" y="60" width="477" height="360" rx="28" fill="url(#panel)" stroke="#c7fff2" stroke-opacity="0.18"/>
+    <text x="773" y="105" fill="#8aa9a2" font-size="14" font-weight="700" letter-spacing="2.6">EVIDENCE LADDER</text>
+    <text x="773" y="143" fill="#f4fbf9" font-size="24" font-weight="700">从声明到持续验证</text>
 
-  <g transform="translate(700,340)">
-    <rect x="0" y="0" width="150" height="44" rx="22" fill="#38bdf8"/>
-    <text x="75" y="30" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#0b1e3a" text-anchor="middle">10分钟入门</text>
-    <rect x="166" y="0" width="150" height="44" rx="22" fill="none" stroke="#fb923c" stroke-width="2.5"/>
-    <text x="241" y="30" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fb923c" text-anchor="middle">国产模型可跑</text>
-    <rect x="332" y="0" width="150" height="44" rx="22" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="407" y="30" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#38bdf8" text-anchor="middle">周更雷达</text>
+    <g transform="translate(776 177)">
+      <g font-size="16" font-weight="700">
+        <circle cx="16" cy="18" r="7" fill="#5e7771"/>
+        <text x="40" y="24" fill="#7e9690">E0</text>
+        <text x="92" y="24" fill="#8fa59f">未声明</text>
+
+        <line x1="16" y1="28" x2="16" y2="50" stroke="#536b65" stroke-width="2"/>
+        <circle cx="16" cy="62" r="7" fill="#b6c9c4"/>
+        <text x="40" y="68" fill="#a7bbb6">E1</text>
+        <text x="92" y="68" fill="#a9bbb6">已声明</text>
+
+        <line x1="16" y1="72" x2="16" y2="94" stroke="#607d76" stroke-width="2"/>
+        <circle cx="16" cy="106" r="7" fill="#55e6c1"/>
+        <text x="40" y="112" fill="#55e6c1">E2</text>
+        <text x="92" y="112" fill="#c5e1da">有运行产物</text>
+
+        <line x1="16" y1="116" x2="16" y2="138" stroke="#4ea88f" stroke-width="2"/>
+        <circle cx="16" cy="150" r="7" fill="#f6b84a"/>
+        <text x="40" y="156" fill="#f6b84a">E3</text>
+        <text x="92" y="156" fill="#d8e8e3">有对抗测试与结果</text>
+
+        <line x1="16" y1="160" x2="16" y2="182" stroke="#c08f39" stroke-width="2"/>
+        <circle cx="16" cy="194" r="7" fill="#fff0c2"/>
+        <text x="40" y="200" fill="#ffe6a2">E4</text>
+        <text x="92" y="200" fill="#d8e8e3">持续验证</text>
+      </g>
+
+      <line x1="290" y1="10" x2="290" y2="204" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g fill="#d5e6e1" font-size="13">
+        <text x="315" y="22" fill="#7e9690">8 DIMENSIONS</text>
+        <text x="315" y="49">outcome</text>
+        <text x="315" y="73">context</text>
+        <text x="315" y="97">state / recovery</text>
+        <text x="315" y="121">authority</text>
+        <text x="315" y="145">observability</text>
+        <text x="315" y="169">evaluation</text>
+        <text x="315" y="193">economics</text>
+      </g>
+    </g>
+
+    <text x="773" y="397" fill="#829b95" font-size="14">“Don’t score the code. Prove the agent.”</text>
   </g>
 </svg>

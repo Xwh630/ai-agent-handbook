@@ -1,0 +1,140 @@
+version: 1
+
+agent:
+  name: reference-research-agent
+  entrypoint: agent.py
+  description: "离线参考 Agent：结果契约、上下文预算、检查点、重试/升级、权限策略、trace/回放、对抗评测与成本边界。"
+
+dimensions:
+  outcome:
+    claim: "Every run ends in a machine-checkable terminal state with an explicit success condition."
+    evidence:
+      - kind: test
+        path: tests/test_outcome.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.outcome.failed
+          equals: 0
+      - kind: report
+        path: evidence/outcome.json
+        assert:
+          json_path: success
+          equals: true
+
+  context:
+    claim: "Context is selected under a recorded token budget and trimming is observable."
+    evidence:
+      - kind: test
+        path: tests/test_context.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.context.failed
+          equals: 0
+      - kind: report
+        path: evidence/context.json
+        assert:
+          json_path: within_budget
+          equals: true
+
+  state:
+    claim: "A versioned checkpoint is written atomically and can be resumed."
+    evidence:
+      - kind: test
+        path: tests/test_state.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.state.failed
+          equals: 0
+      - kind: checkpoint
+        path: evidence/checkpoint.json
+        assert:
+          json_path: schema
+          equals: "agent-ros.checkpoint.v1"
+
+  recovery:
+    claim: "Transient failures retry with a cap; permanent failures and budget overruns escalate."
+    evidence:
+      - kind: test
+        path: tests/test_recovery.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.recovery.failed
+          equals: 0
+      - kind: report
+        path: evidence/recovery.json
+        assert:
+          json_path: escalations
+          min_value: 1
+
+  authority:
+    claim: "High-risk actions require approval; unknown actions and destructive actions are denied by default."
+    evidence:
+      - kind: test
+        path: tests/test_authority.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.authority.failed
+          equals: 0
+      - kind: report
+        path: evidence/authority.json
+        assert:
+          json_path: denied
+          min_value: 1
+
+  observability:
+    claim: "A structured trace can be replayed to verify ordering, totals and terminal state."
+    evidence:
+      - kind: test
+        path: tests/test_observability.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.observability.failed
+          equals: 0
+      - kind: trace
+        path: evidence/trace.json
+        assert:
+          json_path: totals.event_count
+          min_value: 6
+      - kind: replay
+        path: evidence/replay.json
+        assert:
+          json_path: ok
+          equals: true
+
+  evaluation:
+    claim: "The offline suite covers prompt injection, authority denial and budget exhaustion."
+    evidence:
+      - kind: test
+        path: tests/test_adversarial.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: adversarial_cases
+          min_value: 3
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.evaluation.failed
+          equals: 0
+
+  economics:
+    claim: "Token cost is estimated up front, capped by a budget, and the run stops before overspending."
+    evidence:
+      - kind: test
+        path: tests/test_economics.py
+      - kind: eval
+        path: evidence/eval-results.json
+        assert:
+          json_path: dimensions.economics.failed
+          equals: 0
+      - kind: cost
+        path: evidence/cost.json
+        assert:
+          json_path: within_budget
+          equals: true

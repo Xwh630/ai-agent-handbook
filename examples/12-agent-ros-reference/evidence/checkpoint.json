@@ -1,0 +1,20 @@
+{
+  "completed_steps": [
+    "plan",
+    "fetch_docs",
+    "build_context",
+    "write_report",
+    "deliver",
+    "finalize"
+  ],
+  "cost_micros": 5750,
+  "escalation": null,
+  "resumed": false,
+  "retries": 1,
+  "run_id": "ref-run-001",
+  "scenario": "reference_run",
+  "schema": "agent-ros.checkpoint.v1",
+  "status": "completed",
+  "step_index": 6,
+  "tokens_used": 230
+}

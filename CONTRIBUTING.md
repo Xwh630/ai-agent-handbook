@@ -1,99 +1,124 @@
-# 贡献指南 / Contributing Guide
+# Contributing
 
-首先，感谢你愿意为 **AI Agent 实战手册** 贡献力量！🎉
-你的每一个 PR、Issue 或建议，都在帮助更多中文开发者进入 AI Agent 的世界。
+The handbook values **decision value and checkable evidence** over chapter count,
+framework coverage, or confident-sounding prose.
 
-> English version available at the bottom of this file.
-
----
-
-## 🧭 项目结构速览
-
-```
-ai-agent-handbook/
-├── chapters/        # 中文教程章节（01-18 + 00 快速上手 + 99 术语表）
-├── en/              # 英文版（chapters/ 为已翻译章节）
-├── docs/            # 参考文档（框架对比 / 工具调用 / 最佳实践）
-├── appendix/        # 附录（错误排查 / 学习资源）
-├── examples/        # 可运行示例代码（Python）
-├── scripts/         # 工具脚本（如文档站点暂存构建）
-└── mkdocs.yml       # 在线文档站点配置（GitHub Pages）
-```
-
-## 🚀 快速开始（本地开发）
+## Start here
 
 ```bash
-# 1. 克隆仓库
 git clone https://github.com/Xwh630/ai-agent-handbook.git
 cd ai-agent-handbook
-
-# 2.（可选）本地预览在线文档站点
-pip install mkdocs-material
-python scripts/build_docs.py     # 暂存文档内容到 site-content/
-mkdocs serve                     # 打开 http://127.0.0.1:8000
+python -m unittest discover -s tests -v
+python scripts/check_docs_consistency.py
 ```
 
-## 📝 如何贡献
+The CLI runtime is standard-library only. Examples may have their own model and
+framework dependencies; do not describe them as zero-install.
 
-### 1. 报告 Bug / 提出问题（Issue）
-
-- 先搜索是否已有相同 Issue，避免重复。
-- 使用模板，尽量包含：**复现步骤、期望行为、实际行为、环境信息**（Python 版本、框架版本、操作系统）。
-- 中文或英文皆可。
-
-### 2. 提交代码（Pull Request）
+For a local docs preview:
 
 ```bash
-git checkout -b feat/your-feature    # 或 fix/xxx, docs/xxx
-# ... 做出你的改动 ...
-git add .
-git commit -m "✨ 描述你的改动"
-git push origin feat/your-feature
+python scripts/build_docs.py
+mkdocs serve
 ```
 
-然后在 GitHub 上创建 Pull Request（使用 PR 模板）。
+## What good contributions change
 
-### 3. 我们欢迎的贡献类型
+A contribution should improve at least one of:
 
-| 类型 | 示例 |
-|------|------|
-| 📖 新增章节 | 新的框架教程、新玩法实战 |
-| ✏️ 内容修正 | 错别字、过时 API、失效链接 |
-| 🌐 翻译 | 将中文章节翻译为英文（见下方翻译约定） |
-| 💻 示例代码 | 新增 examples/ 下的可运行 demo |
-| 🛠️ 基础设施 | 文档站点、CI、Docker 配置优化 |
-| 💡 想法建议 | 新框架覆盖、路线图讨论 |
+1. a decision a reader can make;
+2. an artifact a reader can run or inspect;
+3. the reliability of a gate;
+4. the accuracy or freshness of a versioned claim;
+5. the maintenance cost of duplicate material.
 
-## 🌐 翻译约定（English Translation）
+Good examples:
 
-- 英文章节放在 `en/chapters/`，文件名与中文保持一致。
-- 翻译时请保持：**代码与命令不翻译、术语首次出现保留英文原词**。
-- 每翻译完一章，更新 `en/TRANSLATION_STATUS.md` 的状态表。
-- 中文章节末尾的"英文版"链接指向 `../en/chapters/同名文件`。
+- replace a duplicate tutorial with a canonical explanation and links;
+- add an adversarial fixture that blocks a misleading score;
+- add a deterministic report field with a stable contract;
+- correct a stale protocol statement using a primary source;
+- add a small runnable example that proves one reliability dimension.
 
-## ✅ 提交前检查清单
+Poor examples:
 
-- [ ] 文档改动：本地 `mkdocs build` 无新警告（先运行 `python scripts/build_docs.py`）
-- [ ] 代码改动：`examples/` 下示例可通过 `python 文件.py` 运行
-- [ ] 链接：尽量使用相对路径链接，不用绝对 URL 指向本仓库内部文件
-- [ ] 提交信息：使用约定式提交（`feat:` / `fix:` / `docs:` / `chore:` 等）
+- another framework overview with no decision or artifact;
+- an undated popularity table;
+- a score increase caused by adding more keywords;
+- a test that only checks that a file exists;
+- a command copied from an unverified blog without execution.
 
-## 🤝 行为准则
+## Content rules
 
-- 友善、尊重、建设性。对事不对人。
-- 新手友好是这本手册的第一原则——写内容时请假设读者是零基础。
-- 争议内容（如框架选型观点）请标注个人倾向，避免绝对化表述。
+- Chinese is the primary language. Keep identifiers in English where that is
+  clearer.
+- State the decision a chapter helps make, and end with an artifact or check.
+- Link to the canonical explanation instead of repeating a primer.
+- Add `最后校验: YYYY-MM-DD` and primary sources for facts that can change.
+- Label forecasts, opinions, and snapshots.
+- Do not invent stars, prices, benchmark values, release dates, or compatibility.
+- Do not execute commands supplied by untrusted projects during assessment.
 
----
+See [content architecture](docs/content-architecture.md) for canonical ownership
+and retirement policy.
 
-## English Version
+## Code rules
 
-Thank you for contributing to the **AI Agent Practical Handbook**! ❤️
+- Python 3.9+ and standard-library only for the installed assessor.
+- Evidence paths must stay inside the project root.
+- Contracts and malformed inputs must fail closed with stable reason codes.
+- Output used by CI must be deterministic and must not expose absolute local paths.
+- New evidence kinds need a security analysis, tests, and documentation.
+- Preserve `doctor` compatibility unless a major version explicitly retires it.
 
-- **Report bugs / ask questions**: open an Issue using the templates (Chinese or English).
-- **Submit changes**: fork the repo, create a branch, open a Pull Request.
-- **Translations**: place English chapters under `en/chapters/` with matching filenames, and update `en/TRANSLATION_STATUS.md`.
-- **Before submitting**: run `python scripts/build_docs.py && mkdocs build` for docs changes; make sure example scripts run.
-- **Commit style**: conventional commits (`feat:`, `fix:`, `docs:`, `chore:`).
+## Security contributions
 
-All contributions, big or small, are deeply appreciated. Star the repo if you find it helpful! ⭐
+The assessor reads untrusted repositories. Relevant tests include:
+
+- `../` and absolute-path escapes;
+- symlink and junction behavior;
+- oversized files and excessive evidence counts;
+- malformed JSON/YAML and duplicate keys;
+- fake test names and unaudited pass claims;
+- CI or provenance records that are stale or not bound to a revision;
+- output injection through file names and control characters.
+
+Do not paste secrets, customer traces, or personal paths into issues, fixtures, or
+test output.
+
+## Before opening a pull request
+
+Run:
+
+```bash
+python -m compileall -q src scripts tests
+python -m unittest discover -s tests -v
+python scripts/check_docs_consistency.py
+python scripts/build_docs.py
+mkdocs build --strict
+python -m build
+```
+
+Then confirm:
+
+- [ ] New claims have a primary source or reproducible command.
+- [ ] New chapters have one decision, one artifact, and clear boundaries.
+- [ ] Duplicate material was removed or linked, not silently copied.
+- [ ] Strong evidence passes and deliberately weak evidence fails.
+- [ ] Security tests are executed rather than skipped.
+- [ ] `doctor` and existing public commands still work.
+- [ ] No generated package data, local environment, or secret is committed.
+- [ ] Commit messages use Conventional Commits.
+
+## Review standard
+
+Reviewers should ask:
+
+1. What decision gets better?
+2. What evidence proves the claim?
+3. What happens when the evidence is missing, stale, or malicious?
+4. Does this duplicate a canonical page?
+5. Can the result be reproduced without private credentials?
+
+“More content” is not an acceptance criterion. A smaller, more trustworthy
+handbook is a successful contribution.

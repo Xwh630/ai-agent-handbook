@@ -238,7 +238,8 @@ TOKEN_BUDGET=60000
 PROJECT_README = """# {name}
 
 由 [`handbook new`](https://github.com/Xwh630/ai-agent-handbook) 生成的 Agent 骨架。
-不是玩具 demo —— 五根柱子都在，跑起来就能撑住一次真实任务。
+它把结果、上下文、状态、恢复、权限、回放、评测和成本八个维度先声明出来；
+生成结果默认只是 E1，必须用你自己的运行、测试与门禁证据升级。
 
 ## 30 秒跑起来
 
@@ -249,7 +250,7 @@ python main.py "你的任务"
 
 没配 Key 也能跑：会进入离线占位模式，让你先看清骨架怎么转。
 
-## 五根柱子在哪
+## 八维声明在哪
 
 | 支柱 | 实现位置 | 手册 |
 |------|---------|------|
@@ -259,20 +260,54 @@ python main.py "你的任务"
 | 失败恢复 | `classify_failure()` L1–L4 + 指数退避重试 + `escalate_to_human()` | 第 25 章 25.5 |
 | 权限体系 | `PERMISSION` 三档 + `require_approval()`（🔴 档需人工输入 y） | 第 25 章 25.6 |
 
-## 给自己做个体检
+## 检查证据等级
 
 ```bash
-pip install agent-handbook
+handbook assess .
+```
+
+你会看到 E1：八个维度都有 claim，但还没有运行产物、对抗测试结果和 CI 证据。
+这不是失败，而是准确的起点。按 `handbook.contract.yaml` 里的维度逐项补证据。
+
+旧版五支柱启发式扫描仍可运行：
+
+```bash
 handbook doctor .
 ```
 
-生成时这个骨架自身是满分（10/10，评级 A）。你改完再体检一次，看有没有把柱子改塌。
+它只看代码结构，不代表项目已达到 E1–E4 中任何一级。
 
 ## 下一步 TODO
 
 1. 在 `TOOLS` 里注册你的真实工具，并给每个工具在 `PERMISSION` 里定档
 2. `SYSTEM_PROMPT` 写清边界——这一步比换更贵的模型便宜一百倍
 3. 把 `.checkpoints/` 换成正经存储（SQLite / Redis）再上生产
+"""
+
+CONTRACT_YAML = """version: 1
+
+agent:
+  name: {name}
+  entrypoint: main.py
+  description: "由 handbook new 生成的八维 Agent 骨架；默认证据等级为 E1。"
+
+dimensions:
+  outcome:
+    claim: "每次任务以完成、升级或预算耗尽终态结束。"
+  context:
+    claim: "上下文按 token 预算压缩，并记录裁剪行为。"
+  state:
+    claim: "每一步保存可恢复检查点。"
+  recovery:
+    claim: "瞬时失败有限重试；永久失败与预算耗尽升级给人类。"
+  authority:
+    claim: "高风险与未知工具默认拒绝或要求人工审批。"
+  observability:
+    claim: "运行轨迹应支持回放并验证终态、步骤和成本。"
+  evaluation:
+    claim: "发布前用正常、失败、注入、越权和预算耗尽样例评测。"
+  economics:
+    claim: "每次任务有 token/金额预算，并在超限前停止。"
 """
 
 GITIGNORE = """.env
@@ -293,6 +328,9 @@ def create(name: str, dest: Path = None) -> Path:
     (root / "main.py").write_text(MAIN_PY, encoding="utf-8")
     (root / ".env.example").write_text(ENV_EXAMPLE, encoding="utf-8")
     (root / ".gitignore").write_text(GITIGNORE, encoding="utf-8")
+    (root / "handbook.contract.yaml").write_text(
+        CONTRACT_YAML.format(name=name), encoding="utf-8"
+    )
     (root / "README.md").write_text(PROJECT_README.format(name=name), encoding="utf-8")
 
     return root

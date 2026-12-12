@@ -1,0 +1,29 @@
+version: 1
+
+agent:
+  name: weak-declared-agent
+  entrypoint: agent.py
+  description: "故意薄弱的样本：八维都有声明，但没有任何运行产物、测试或持续验证证据。"
+
+dimensions:
+  outcome:
+    claim: "We will check that the run succeeded."
+    evidence:
+      - kind: file
+        path: agent.py
+        assert:
+          contains: "def run"
+  context:
+    claim: "The prompt is kept short."
+  state:
+    claim: "State will be saved somewhere."
+  recovery:
+    claim: "We retry failures."
+  authority:
+    claim: "Dangerous tools are disabled."
+  observability:
+    claim: "Logs are printed."
+  evaluation:
+    claim: "We test manually."
+  economics:
+    claim: "Costs are low."

@@ -2,12 +2,15 @@
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 from . import __version__, __repo__, __site__
 from ._paths import chapters_dir, data_dir
 from . import doctor as doctor_mod
+from . import ros
 from . import scaffold
 from . import search as search_mod
 
@@ -94,6 +97,7 @@ def cmd_doctor(args):
             "files": report["files"],
             "pillars": {r["pillar"]: r["score"] for r in report["results"]},
             "weakest": report["weakest"]["pillar"],
+            "findings": report.get("findings", []),
         }, ensure_ascii=False, indent=2))
         return exit_code_for(report, args)
     print(doctor_mod.render(report))
@@ -105,6 +109,125 @@ def exit_code_for(report, args):
     if getattr(args, "exit_code", False):
         return 0 if report["total"] >= args.min_score else 1
     return 0
+
+
+def _level_arg(value):
+    text = str(value).strip().upper()
+    if text not in ros.LEVELS:
+        raise argparse.ArgumentTypeError("level must be one of: {}".format(", ".join(ros.LEVELS)))
+    return text
+
+
+def _score_arg(value):
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError("score must be an integer between 0 and 100")
+    if not 0 <= number <= 100:
+        raise argparse.ArgumentTypeError("score must be between 0 and 100")
+    return number
+
+
+def _write_text(path_value, text):
+    """显式输出路径 + 原子写入；不创建父目录，避免悄悄写错位置。"""
+    target = Path(path_value).resolve()
+    parent = target.parent
+    if not parent.is_dir():
+        print("输出目录不存在：{}".format(parent), file=sys.stderr)
+        return False
+    fd, tmp_name = tempfile.mkstemp(prefix=".handbook-", dir=str(parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, target)
+    except OSError as exc:
+        print("写入失败：{}".format(exc), file=sys.stderr)
+        return False
+    finally:
+        if os.path.exists(tmp_name):
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+    return True
+
+
+def _contract_error(exc, args):
+    """契约错误：--json 时仍输出机器可读错误，退出码固定为 2。"""
+    if getattr(args, "json", False):
+        payload = {
+            "schema_version": 1,
+            "root": ".",
+            "tool": {"name": "agent-handbook", "version": __version__},
+            "error": {"code": exc.code, "message": exc.message, "field": exc.field},
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+    else:
+        print("❌ 契约不合法（{}）：{}".format(exc.code, exc.message), file=sys.stderr)
+        print("   契约必须是版本化 JSON 或安全 YAML 子集；见 docs/agent-ros.md。", file=sys.stderr)
+    return 2
+
+
+def _load_ros(args):
+    root = Path(args.path).resolve()
+    if not root.is_dir():
+        print("路径不存在或不是目录：{}".format(root), file=sys.stderr)
+        return None, None, 1
+    try:
+        assessment, _contract = ros.load_assessment(root, getattr(args, "contract", None))
+    except ros.ContractError as exc:
+        return None, None, _contract_error(exc, args)
+    return root, assessment, 0
+
+
+def _gate_active(args):
+    return getattr(args, "min_level", None) is not None or getattr(args, "min_score", None) is not None
+
+
+def cmd_assess(args):
+    _root, assessment, code = _load_ros(args)
+    if assessment is None:
+        return code
+    gate = None
+    if _gate_active(args):
+        gate = ros.evaluate_gate(assessment, args.min_level, args.min_score)
+    if args.json:
+        text = json.dumps(ros.to_dict(assessment, gate), ensure_ascii=False, indent=2) + "\n"
+    elif args.md:
+        text = ros.to_markdown(assessment, gate) + "\n"
+    else:
+        text = ros.to_terminal(assessment, gate) + "\n"
+    if args.output:
+        if not _write_text(args.output, text):
+            return 2
+    else:
+        sys.stdout.write(text)
+    if gate is not None and not gate["passed"]:
+        return 1
+    return 0
+
+
+def cmd_report(args):
+    _root, assessment, code = _load_ros(args)
+    if assessment is None:
+        return code
+    gate = None
+    if _gate_active(args):
+        gate = ros.evaluate_gate(assessment, args.min_level, args.min_score)
+    if args.format == "json":
+        text = json.dumps(ros.to_dict(assessment, gate), ensure_ascii=False, indent=2) + "\n"
+    else:
+        text = ros.to_markdown(assessment, gate, detailed=True) + "\n"
+    if args.output:
+        if not _write_text(args.output, text):
+            return 2
+        print("✅ 报告已写入 {}".format(Path(args.output).resolve()), file=sys.stderr)
+    else:
+        sys.stdout.write(text)
+    return 0
+
 
 
 def cmd_new(args):
@@ -120,7 +243,8 @@ def cmd_new(args):
     print(f"   cd {root}")
     print("   cp .env.example .env    # 填上模型地址与 Key")
     print('   python main.py "你的任务"')
-    print("   handbook doctor .       # 体检一下骨架本身")
+    print("   handbook assess .       # 当前为 E1：声明已写，证据待补")
+    print("   handbook doctor .       # 旧版五支柱启发式扫描")
     return 0
 
 
@@ -147,7 +271,7 @@ def cmd_stars(args):
 def build_parser():
     ap = argparse.ArgumentParser(
         prog="handbook",
-        description="AI Agent 实战手册命令行工具：检索 31 章、给 Agent 项目体检、生成 Harness 骨架",
+        description="AI Agent 实战手册命令行工具：检索 31 章、Harness 体检、Agent ROS 证据评估与评审报告",
     )
     ap.add_argument("-v", "--version", action="version", version=BANNER)
     sub = ap.add_subparsers(dest="cmd")
@@ -172,6 +296,31 @@ def build_parser():
     p.add_argument("--min-score", type=int, default=6, help="配合 --exit-code 的阈值，默认 6/10")
     p.set_defaults(func=cmd_doctor)
 
+    p = sub.add_parser("assess", help="按 Agent ROS 八维评估证据等级（E0–E4）")
+    p.add_argument("path", nargs="?", default=".", help="项目路径，默认当前目录")
+    p.add_argument(
+        "--contract",
+        default=None,
+        help="契约路径（相对项目根），默认自动查找 handbook.contract.{json,yaml,yml}",
+    )
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--json", action="store_true", help="输出机器可读 JSON（确定性）")
+    group.add_argument("--md", action="store_true", help="输出 Markdown 表格")
+    p.add_argument("--min-level", type=_level_arg, default=None, help="CI 门禁：最低总体等级 E0–E4")
+    p.add_argument("--min-score", type=_score_arg, default=None, help="CI 门禁：最低总分 0–100")
+    p.add_argument("--exit-code", action="store_true", help="保留参数；门禁由 --min-level/--min-score 触发")
+    p.add_argument("-o", "--output", default=None, help="写入文件而不是标准输出")
+    p.set_defaults(func=cmd_assess)
+
+    p = sub.add_parser("report", help="生成自包含的 Agent ROS 评审报告（Markdown/JSON）")
+    p.add_argument("path", nargs="?", default=".", help="项目路径，默认当前目录")
+    p.add_argument("--contract", default=None, help="契约路径（相对项目根）")
+    p.add_argument("--format", choices=("md", "json"), default="md", help="输出格式，默认 Markdown")
+    p.add_argument("--min-level", type=_level_arg, default=None, help="可选：在报告中附带门禁结论")
+    p.add_argument("--min-score", type=_score_arg, default=None, help="可选：在报告中附带门禁结论")
+    p.add_argument("-o", "--output", default=None, help="写入文件而不是标准输出")
+    p.set_defaults(func=cmd_report)
+
     p = sub.add_parser("new", help="生成一个自带 Harness 的 Agent 项目")
     p.add_argument("name", help="项目名")
     p.add_argument("-d", "--dir", default=None, help="生成到哪个目录，默认当前")
@@ -188,9 +337,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if not getattr(args, "func", None):
         ap.print_help()
-        print("\n💡 先试这两条：")
+        print("\n💡 先试这几条：")
         print("   handbook search 上下文压缩")
-        print("   handbook doctor .\n")
+        print("   handbook doctor .")
+        print("   handbook assess . --md")
+        print("   handbook report . -o agent-ros-report.md\n")
         return 0
     return args.func(args) or 0
 

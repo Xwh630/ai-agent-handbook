@@ -1,0 +1,10 @@
+{
+  "budget_usd_micros": 50000,
+  "estimated_usd_micros": 5750,
+  "remaining_usd_micros": 44250,
+  "run_id": "ref-run-001",
+  "schema": "agent-ros.cost.v1",
+  "tokens_used": 230,
+  "usd_micros_per_token": 25,
+  "within_budget": true
+}

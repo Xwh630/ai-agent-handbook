@@ -1,155 +1,80 @@
-<div align="center">
+# AI Agent Handbook
 
-# 🤖 AI Agent Handbook
+**Model capability sets the ceiling. Reliability engineering sets the floor.**
 
-**A 31-chapter, production-focused AI Agent guide + a CLI that scores any Agent project.**
+This is the English entry point for an evidence-driven Chinese handbook about
+building agents that can operate within explicit outcome, context, state,
+recovery, authority, observability, evaluation, and cost boundaries.
 
-Not "how to use a framework" — but how to see which pillar your Agent project is missing before it breaks in production.
+The Chinese edition is canonical. English chapters are being translated
+incrementally; see [translation status](TRANSLATION_STATUS.md).
 
-[![GitHub Stars](https://img.shields.io/github/stars/Xwh630/ai-agent-handbook?style=flat-square&color=E24B4A)](https://github.com/Xwh630/ai-agent-handbook)
-[![GitHub Release](https://img.shields.io/github/v/release/Xwh630/ai-agent-handbook?style=flat-square&color=1D9E75)](https://github.com/Xwh630/ai-agent-handbook/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/Xwh630/ai-agent-handbook?style=flat-square&color=378ADD)](https://github.com/Xwh630/ai-agent-handbook/commits/main)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](../LICENSE)
-[![📖 Online Docs](https://img.shields.io/badge/%F0%9F%93%96-Online_Docs-1D9E75)](https://xwh630.github.io/ai-agent-handbook/)
+## Agent ROS
 
-> **Full edition: Simplified Chinese** · English edition is being translated ([progress](TRANSLATION_STATUS.md))
-
-</div>
-
----
-
-## ⚡ 30-second: give your Agent project a health check
-
-```bash
-uvx agent-handbook doctor .
-```
-
-Zero-install via `uvx`. `doctor` statically scans your code and scores it 0–10 against the five
-pillars that decide whether an Agent survives production: **task boundaries, context management,
-state persistence, failure recovery, and permission controls**.
+Agent ROS is an eight-dimensional reliability model with five evidence levels:
 
 ```text
-🩺 Harness health check · my-agent
-   Scanned 12 Python files
+outcome · context · state · recovery
+authority · observability · evaluation · economics
 
-Pillar          Score  Status      Evidence
---------------------------------------------------------------------
-task boundary   ●●     ✅ solid    main.py:76
-context mgmt    ●●     ✅ solid    main.py:52
-state persist   ●○     ⚠️  weak    (missing checkpoint)
-failure recov   ●●     ✅ solid    run.py:74
-permission      ○○     ❌ missing  (no allowlist)
---------------------------------------------------------------------
-Total 7/10 · Grade B · Fix the two weak pillars before going live
+E0 undeclared → E1 declared → E2 exercised
+→ E3 adversarially tested → E4 continuously verified
 ```
 
-Most "Agent runs in demo but dies in production" failures are not the model — they're one of
-those five missing pillars. `doctor` turns the methodology into a checklist you can screenshot.
+The overall level is the weakest dimension, not an average. Static assessment
+does not execute commands from the scanned project and is not a security
+certification.
 
-| Command | What it does |
-|---------|--------------|
-| `handbook doctor .` | 0–10 five-pillar health check + fixes |
-| `handbook doctor . --md` | Markdown report you can paste into an issue / PR |
-| `handbook search "context rot"` | full-text search across all 31 chapters |
-| `handbook new my-agent` | scaffold an Agent that ships with all five pillars |
-| `handbook stars` / `list` / `open 25` | framework star table / chapter index / open a chapter |
+Read the canonical specification in Chinese:
 
-Zero dependencies, pure standard library, works offline (chapter data ships with the package).
+- [Agent ROS contract and CLI](../docs/agent-ros.md)
+- [Five-minute quickstart](../docs/v2-quickstart.md)
+- [Reliability chapter](../chapters/25-harness-engineering.md)
+- [Evaluation chapter](../chapters/30-agent-evals.md)
 
-### Put it in CI: drop below a score, fail the PR
-
-```yaml
-- uses: Xwh630/ai-agent-handbook@main
-  with:
-    min-score: 6
-```
-
-It posts the `--md` report as a PR comment and a Job Summary, so reviewers can see exactly which
-pillar a change touched.
-
-> 💡 PyPI publishing in progress. Until then: `pip install "git+https://github.com/Xwh630/ai-agent-handbook.git"`.
-
----
-
-## 📖 What this handbook covers
-
-31 chapters across frameworks **and** the production engineering that frameworks don't teach:
-
-- **Frameworks & platforms** — LangGraph, CrewAI, AutoGen/MAF, LlamaIndex, Dify, OpenAI Agents SDK,
-  Claude Agent SDK, Mastra (TypeScript), Ollama, plus a framework-selection decision tree (Ch. 18).
-- **Coding Agents** — Codex CLI, DeepSeek Harness, Continue, Aider, Trae IDE, and a reusable Agent
-  toolkit (Ch. 19).
-- **The production pillars (2026's dividing line)** — Harness Engineering (Ch. 25), Agent Skills /
-  SKILL.md (Ch. 26), Context Engineering (Ch. 27), Token cost optimization (Ch. 15), observability
-  (Ch. 16).
-- **What's hot right now** — 2026 trending projects (Ch. 28), Agent economy & monetization (Ch. 29),
-  Agent evals (Ch. 30), plus the weekly [Agent Radar](../radar/README.md) news digest.
-
-## 🌐 Language
-
-| Language | Link |
-|----------|------|
-| 🇨🇳 简体中文 (full 31 chapters) | [中文 README](../README.md) |
-| 🇺🇸 English (in progress) | This page · [translation status](TRANSLATION_STATUS.md) |
-
----
-
-## 🎯 Framework overview (stars snapshotted 2026-11-27)
-
-| Framework | Stars | Language | Best for |
-|-----------|------:|----------|----------|
-| [LangGraph](https://github.com/langchain-ai/langgraph) | 45.5K | Python/TS | Complex workflows, production systems |
-| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.3K | Python | Rapid prototyping, role-based teams |
-| [AutoGen / MAF](https://github.com/microsoft/autogen) | 62.0K | Python/.NET | Multi-agent research, iterative solving |
-| [Dify](https://github.com/langgenius/dify) | 162.0K | Python/TS | Low-code product validation |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.0K | Python | RAG, knowledge bases |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 30.9K | Python | Lightweight, OpenAI ecosystem |
-| [Mastra](https://github.com/mastra-ai/mastra) | 29.9K | TypeScript | TS-first agents |
-| [Ollama](https://github.com/ollama/ollama) | 188.3K | Go | Private, offline inference |
-| [MCP](https://github.com/modelcontextprotocol/specification) | 9.8K | Protocol | Standardized tool connectivity |
-
----
-
-## 🚀 Quick start
+## Run the evidence check
 
 ```bash
 git clone https://github.com/Xwh630/ai-agent-handbook.git
 cd ai-agent-handbook
-pip install -r requirements.txt
-cp .env.example .env          # add any one of DeepSeek / Zhipu / OpenAI key
 
-cd examples/01-react-agent && python main.py
+PYTHONPATH=src python -m agent_handbook.cli assess \
+  examples/12-agent-ros-reference
 ```
 
-No Python? `docker compose up -d && docker compose run dev bash`.
+Expected result:
 
-## 🗺️ Reading paths
+```text
+E3 · 85/100
+eight dimensions at E3
+```
 
-- 🌱 **New to agents** → Ch. 0 → Ch. 1 → Ch. 2 → Ch. 7 (Dify)
-- 💻 **You can code** → Ch. 2 → pick a framework → Ch. 25
-- 🏗️ **Going to production** → Ch. 25 → Ch. 27 → Ch. 26 → Ch. 15
+The intentionally weak fixture must fail an E2 gate:
 
----
+```bash
+PYTHONPATH=src python -m agent_handbook.cli assess \
+  examples/13-weak-agent --min-level E2 --exit-code
+```
 
-## 🤝 Contributing
+## Available English chapters
 
-We welcome PRs in both Chinese and English. The English translation has room to grow — if you can
-translate a chapter, see [TRANSLATION_STATUS.md](TRANSLATION_STATUS.md) and pick an untranslated one.
+- [Quickstart](chapters/00-quickstart.md)
+- [Fundamentals](chapters/01-fundamentals.md)
+- [Harness Engineering](chapters/25-harness-engineering.md)
+- [Agent Skills](chapters/26-agent-skills.md)
+- [Context Engineering](chapters/27-context-engineering.md)
+- [Glossary](chapters/99-glossary.md)
 
-1. Fork the repo
-2. Create a branch (`git checkout -b feature/amazing`)
-3. Commit, push, and open a PR
+## Scope
 
-## 📄 License
+The repository also contains a framework and tooling implementation atlas. Those
+pages are reference material; they do not replace the reliability decisions and
+evidence defined by Agent ROS.
 
-MIT — see [LICENSE](../LICENSE).
+## Contribute
 
----
+Translation should follow canonical pages, not pages scheduled for retirement.
+Read [CONTRIBUTING.md](../CONTRIBUTING.md) and
+[content architecture](../docs/content-architecture.md) before starting.
 
-<div align="center">
-
-**⭐ If this handbook saves you from one production incident, a star helps the next developer find it.**
-
-[Report Bug](https://github.com/Xwh630/ai-agent-handbook/issues) · [Request Feature](https://github.com/Xwh630/ai-agent-handbook/discussions) · [Online Docs](https://xwh630.github.io/ai-agent-handbook/)
-
-</div>
+License: [MIT](../LICENSE).

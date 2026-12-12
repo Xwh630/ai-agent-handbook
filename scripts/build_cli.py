@@ -16,12 +16,20 @@ import sys
 import zipfile
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
 ROOT = Path(__file__).resolve().parents[1]
 
 #: wheel 里必须存在的数据文件，缺一个就说明构建配置回退了
 REQUIRED_IN_WHEEL = (
     "agent_handbook/chapters/00-quickstart.md",
-    "agent_handbook/chapters/28-trending-2026.md",
+    "agent_handbook/chapters/25-harness-engineering.md",
+    "agent_handbook/ros/assess.py",
     "agent_handbook/data/stars.json",
 )
 

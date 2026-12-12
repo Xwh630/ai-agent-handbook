@@ -84,15 +84,23 @@ jobs:
           mkdir -p /tmp/handbook-empty && cd /tmp/handbook-empty
           /tmp/handbook-venv/bin/handbook doctor . | tail -n 4
 
+          echo "--- handbook assess (empty dir) ---"
+          /tmp/handbook-venv/bin/handbook assess . --json > /tmp/assess.json
+          /tmp/handbook-venv/bin/python -c "import json;d=json.load(open('/tmp/assess.json'));assert d['level']=='E0';assert len(d['dimensions'])==8;print('E0 / eight dimensions')"
+
           echo "--- assertions ---"
           COUNT=$(/tmp/handbook-venv/bin/python -c "import agent_handbook,pathlib;p=pathlib.Path(agent_handbook.__file__).parent;print(len(list((p/'chapters').glob('*.md'))))")
           echo "bundled chapters: $COUNT"
-          if [ "$COUNT" -lt 29 ]; then
+          if [ "$COUNT" -lt 31 ]; then
             echo "::error::安装后的包只有 $COUNT 个章节，CLI 数据不完整"
             exit 1
           fi
           if ! /tmp/handbook-venv/bin/handbook list | grep -q "99-glossary"; then
             echo "::error::handbook list 输出缺少术语表章节"
+            exit 1
+          fi
+          if ! /tmp/handbook-venv/bin/handbook list | grep -q "25-harness-engineering"; then
+            echo "::error::handbook list 输出缺少可靠性主线章节"
             exit 1
           fi
           echo "OK：安装后的 CLI 数据完整、命令可跑"
