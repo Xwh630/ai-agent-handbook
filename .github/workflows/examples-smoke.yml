@@ -49,26 +49,3 @@ jobs:
           OPENAI_API_KEY: "sk-test-key-for-import-only"
           SMOKE_TEST: "true"
 
-      - name: Generate badge
-        if: always()
-        run: |
-          echo "examples_status=${{ job.status }}" >> $GITHUB_ENV
-
-  badge:
-    needs: smoke-test
-    runs-on: ubuntu-latest
-    if: always() && github.ref == 'refs/heads/main'
-    continue-on-error: true  # badge 生成失败不影响整体测试结果
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Generate examples badge
-        uses: schneegans/dynamic-badges-action@v1.7.0
-        with:
-          auth: ${{ secrets.GIST_BADGE_TOKEN || secrets.GITHUB_TOKEN }}
-          gistID: e1ced648b0eba3144c9c6920d5d8f933
-          filename: examples.json
-          label: Examples
-          message: ${{ needs.smoke-test.result == 'success' && 'passing' || 'failing' }}
-          color: ${{ needs.smoke-test.result == 'success' && 'brightgreen' || 'red' }}
