@@ -18,7 +18,9 @@ permissions:
 jobs:
   unit-tests:
     name: Unit tests (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04 runners no longer provide a prebuilt Python 3.9 toolchain.
+    # Keep the declared 3.9 compatibility gate on a supported 22.04 image.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-22.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
