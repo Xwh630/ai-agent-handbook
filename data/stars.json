@@ -2,129 +2,129 @@
   {
     "name": "LangGraph",
     "repo": "langchain-ai/langgraph",
-    "stars": 46482,
-    "stars_formatted": "46.5K",
-    "latest_release": "1.3.4",
-    "snapshot_date": "2026-12-18"
+    "stars": 46786,
+    "stars_formatted": "46.8K",
+    "latest_release": "1.3.6",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "CrewAI",
     "repo": "crewAIInc/crewAI",
-    "stars": 62011,
-    "stars_formatted": "62.0K",
-    "latest_release": "1.15.52",
-    "snapshot_date": "2026-12-18"
+    "stars": 62247,
+    "stars_formatted": "62.2K",
+    "latest_release": "1.15.54",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "AutoGen",
     "repo": "microsoft/autogen",
-    "stars": 62007,
+    "stars": 62036,
     "stars_formatted": "62.0K",
     "latest_release": "python-v0.7.5",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "Dify",
     "repo": "langgenius/dify",
-    "stars": 163273,
-    "stars_formatted": "163.3K",
-    "latest_release": "1.21.0",
-    "snapshot_date": "2026-12-18"
+    "stars": 163699,
+    "stars_formatted": "163.7K",
+    "latest_release": "1.21.1",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "LlamaIndex",
     "repo": "run-llama/llama_index",
-    "stars": 53291,
-    "stars_formatted": "53.3K",
+    "stars": 53381,
+    "stars_formatted": "53.4K",
     "latest_release": "v0.14.26",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "OpenAI Agents SDK",
     "repo": "openai/openai-agents-python",
-    "stars": 31350,
-    "stars_formatted": "31.4K",
-    "latest_release": "v0.27.0",
-    "snapshot_date": "2026-12-18"
+    "stars": 31561,
+    "stars_formatted": "31.6K",
+    "latest_release": "v0.30.0",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "Mastra",
     "repo": "mastra-ai/mastra",
-    "stars": 30267,
-    "stars_formatted": "30.3K",
+    "stars": 30374,
+    "stars_formatted": "30.4K",
     "latest_release": "@mastra/core@1.91.0",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "Ollama",
     "repo": "ollama/ollama",
-    "stars": 190589,
-    "stars_formatted": "190.6K",
-    "latest_release": "v0.40.24",
-    "snapshot_date": "2026-12-18"
+    "stars": 191359,
+    "stars_formatted": "191.4K",
+    "latest_release": "v0.40.26",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "MCP",
     "repo": "modelcontextprotocol/specification",
-    "stars": 9960,
+    "stars": 10006,
     "stars_formatted": "10.0K",
     "latest_release": "2026-07-28",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "DeepSeek Harness",
     "repo": "deepseek-ai/deepseek-harness",
-    "stars": 297032,
-    "stars_formatted": "297.0K",
+    "stars": 300155,
+    "stars_formatted": "300.2K",
     "latest_release": null,
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "hermes-agent",
     "repo": "NousResearch/hermes-agent",
-    "stars": 274103,
-    "stars_formatted": "274.1K",
-    "latest_release": "v1.0.7",
-    "snapshot_date": "2026-12-18"
+    "stars": 276118,
+    "stars_formatted": "276.1K",
+    "latest_release": "v1.1.1",
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "firecrawl",
     "repo": "firecrawl/firecrawl",
-    "stars": 221585,
-    "stars_formatted": "221.6K",
+    "stars": 223889,
+    "stars_formatted": "223.9K",
     "latest_release": "v2.11.0",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "ponytail",
     "repo": "DietrichGebert/ponytail",
-    "stars": 215764,
-    "stars_formatted": "215.8K",
+    "stars": 219546,
+    "stars_formatted": "219.5K",
     "latest_release": "v5.4.0",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "agency-agents",
     "repo": "msitarzewski/agency-agents",
-    "stars": 176759,
-    "stars_formatted": "176.8K",
+    "stars": 177971,
+    "stars_formatted": "178.0K",
     "latest_release": null,
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "Langflow",
     "repo": "langflow-ai/langflow",
-    "stars": 157373,
-    "stars_formatted": "157.4K",
+    "stars": 157490,
+    "stars_formatted": "157.5K",
     "latest_release": "v1.14.1",
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   },
   {
     "name": "System Prompts",
     "repo": "x1xhlol/system-prompts-and-models-of-ai-tools",
-    "stars": 145219,
-    "stars_formatted": "145.2K",
+    "stars": 145281,
+    "stars_formatted": "145.3K",
     "latest_release": null,
-    "snapshot_date": "2026-12-18"
+    "snapshot_date": "2026-12-25"
   }
 ]
